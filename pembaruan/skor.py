@@ -21,4 +21,4 @@ def ringkas(p, over, garis):
         return None
     i, j = np.unravel_index(M.argmax(), M.shape)
     q = lambda v: int(round(100 * float(v)))
-    return dict(lm=lm, skor=f'{i}-{j}', ps=q(M[i, j]), over=q(M[G > 2.5].sum()), over15=q(M[G > 1.5].sum()), over35=q(M[G > 3.5].sum()), btts=q(M[1:, 1:].sum()))
+    return dict(o25=round(float(M[G > 2.5].sum()), 4), lm=lm, skor=f'{i}-{j}', ps=q(M[i, j]), over=q(M[G > 2.5].sum()), over15=q(M[G > 1.5].sum()), over35=q(M[G > 3.5].sum()), btts=q(M[1:, 1:].sum()))

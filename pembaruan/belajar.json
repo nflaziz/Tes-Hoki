@@ -1,0 +1,27 @@
+{
+"2026-12-29": {
+"hasil": {
+"n": 0,
+"min": 200,
+"aktif": false,
+"dasar": null,
+"koreksi": null,
+"q": [
+1.0,
+0.0,
+0.0
+]
+},
+"gol": {
+"n": 0,
+"min": 200,
+"aktif": false,
+"dasar": null,
+"koreksi": null,
+"q": [
+1.0,
+0.0
+]
+}
+}
+}

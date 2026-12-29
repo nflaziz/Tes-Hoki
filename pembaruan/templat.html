@@ -146,6 +146,8 @@ details.ide{border-top:1px solid var(--garis);border-bottom:1px solid var(--gari
 details.ide summary{cursor:pointer;font:750 25px/1.1 Sempit,sans-serif;padding:14px 0}
 details.ide p{margin:0 0 12px;max-width:66ch}
 select.dash-select{min-height:44px;border:1.5px solid var(--garis);border-radius:6px;background:var(--dasar);padding:0 12px;font-size:16px}
+.maju{height:16px;border-radius:3px;margin:10px 0;box-shadow:inset 0 0 0 1px var(--tepi);overflow:hidden}
+.maju i{display:block;height:100%;width:var(--l);background:var(--rumput)}
 /* rekomendasi */
 .kat{display:grid;grid-template-columns:repeat(3,1fr);border:1.5px solid var(--garis);border-radius:6px;overflow:hidden;margin-bottom:14px}
 .kat button{border:0;border-left:1.5px solid var(--garis);background:none;min-height:58px;padding:6px 4px;cursor:pointer;color:var(--redup);font:700 21px/1.1 Sempit,sans-serif}
@@ -218,6 +220,8 @@ select.dash-select{min-height:44px;border:1.5px solid var(--garis);border-radius
 
 <section id="rekam" class="w" hidden>
 <div class="bag"><h2>Catatan prediksi yang tayang</h2><p class="sm">Prediksi terakhir sebelum laga dimulai, dicatat sejak 29 Des 2026. Berbeda dari hasil uji di bawah, yang dihitung ulang dari data lama.</p><p id="catat1"></p><div class="gulir" style="margin-top:8px"><table class="t"><thead><tr><th>Tanggal</th><th>Laga</th><th>Skor</th><th>Tebakan</th><th class="n">Peluang</th><th>Hasil</th><th>Over/under 2,5</th></tr></thead><tbody id="catat2"></tbody></table></div></div>
+<div class="bag"><h2>Hasil menu Pilihan</h2><p class="sm">Dari semua liga, memakai angka terakhir sebelum laga dimulai. Parlay disusun otomatis sekali sehari.</p><div class="gulir"><table class="t"><thead><tr><th>Kategori</th><th class="n">Perkiraan</th><th class="n">Kenyataan</th></tr></thead><tbody id="hpil"></tbody></table></div></div>
+<div class="bag"><h2>Belajar dari hasil nyata</h2><p id="bket"></p><div class="maju" role="img" id="bmaju"><i></i></div><p class="sm" style="max-width:66ch">Setiap hasil laga disimpan dan ikut dilatih. Koreksi baru dipakai kalau terbukti lebih baik di laga terbaru, supaya kebetulan tidak merusak prediksi.</p></div>
 <div class="bag"><h2>Seberapa sering tebakan tepat</h2><p class="sm">Sejak musim 2024-25, <span id="nsemua"></span> laga</p><div class="bt" id="bsemua"></div><p class="sm" style="margin-top:20px">Musim ini saja, <span id="nini"></span> laga</p><div class="bt" id="bini"></div></div>
 <div class="bag"><h2>Apakah angka peluangnya bisa dipercaya</h2><p class="sm">Makin berdekatan kedua tanda, makin jujur angka peluangnya.</p><div class="kun sm"><span><i></i>Peluang di website</span><span><i class="b"></i>Yang benar-benar tepat</span></div><div class="bt" id="kal"></div></div>
 <div class="bag"><h2>Ketepatan per liga</h2><p class="sm">Persentase tebakan tepat sejak 2024-25. Setelan dipilih dari musim 2021-24, lalu diuji di musim setelahnya.</p><div class="gulir"><table class="t"><thead><tr><th>Liga</th><th class="n">Website</th><th class="n">Model<br>sendiri</th><th class="n">Bandar</th><th class="n">Tuan<br>rumah</th><th class="n">Laga</th></tr></thead><tbody id="perliga"></tbody></table></div></div>
@@ -372,8 +376,12 @@ function pemain(){
 
 // rekam jejak
 function rekam(){
- const L=DATA.catatan.filter(inL),S=L.filter(r=>r.web!=null),n=k=>{const q=S.filter(r=>r[k]!=null),b=q.filter(r=>r[k]).length;return q.length?`${nf(100*b/q.length)}% (${b} dari ${q.length})`:'belum ada';},wr=x=>x==='Tepat'?'M':x==='Meleset'?'K':'S';
- id('catat1').textContent=S.length?`Website tepat ${n('web')}, model sendiri ${n('model')}, favorit bandar ${n('bandar')}, over/under 2,5 ${n('ouk')}.${S.length<100?' Jumlahnya masih sedikit, jadi belum bisa disimpulkan.':''}`:`Belum ada laga yang selesai. ${DATA.info[0].tersimpan} prediksi sudah tersimpan untuk semua liga.`;
+ const L=DATA.catatan.filter(inL),N=DATA.nyata.find(x=>x.liga===kunci()),n=k=>N[k][1]?`${nf(100*N[k][0]/N[k][1])}% (${nf(N[k][0])} dari ${nf(N[k][1])})`:'belum ada',wr=x=>x==='Tepat'?'M':x==='Meleset'?'K':'S';
+ id('catat1').textContent=N.web[1]?`Website tepat ${n('web')}, model sendiri ${n('model')}, favorit bandar ${n('bandar')}, over/under 2,5 ${n('ouk')}.${N.web[1]<100?' Jumlahnya masih sedikit, jadi belum bisa disimpulkan.':''}`:`Belum ada laga yang selesai. ${nf(DATA.info[0].tersimpan)} prediksi sudah tersimpan untuk semua liga.`;
+ id('hpil').replaceChildren(...DATA.pilihan.map(r=>h('tr',{},h('td',{},h('b',{style:'display:block'},r.kategori),h('span',{class:'sm'},r.jenis)),h('td',{class:'n'},r.n?nf(r.janji)+'%':'–'),h('td',{class:'n'},r.n?`${nf(100*r.tepat/r.n)}% (${r.tepat} dari ${r.n})`:'Menunggu'))));
+ const b=DATA.belajar.hasil,bg=DATA.belajar.gol;
+ id('bket').textContent=b.n<b.min?`${nf(b.n)} dari ${nf(b.min)} laga terkumpul sebelum koreksi pertama diuji.`:`${nf(b.n)} laga sudah dipelajari. Koreksi menang/seri/kalah ${b.aktif?'dipakai karena terbukti lebih baik':'belum dipakai karena belum lebih baik'}, koreksi over/under ${bg.aktif?'dipakai karena terbukti lebih baik':'belum dipakai karena belum lebih baik'}.`;
+ id('bmaju').style.setProperty('--l',Math.min(100,100*b.n/b.min)+'%');id('bmaju').setAttribute('aria-label',`${b.n} dari ${b.min} laga`);
  const td=(v,n)=>h('td',{class:n?'n':null},v??'–');
  id('catat2').parentNode.hidden=!L.length;
  id('catat2').replaceChildren(...L.slice(0,30).map(r=>h('tr',{},td(r.tgl),td(`${r.tuan} v ${r.tamu}`),td(r.skor),td(r.tebakan),td(r.peluang+'%',1),td(h('span',{class:wr(r.hasil)},r.hasil)),td(h('span',{class:r.ouk==null?'S':r.ouk?'M':'K'},r.oul)))));

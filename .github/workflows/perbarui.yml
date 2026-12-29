@@ -42,7 +42,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          git add index.html pembaruan/ringkasan.json pembaruan/catatan.json
+          git add index.html pembaruan/ringkasan.json pembaruan/catatan.json pembaruan/parlay.json pembaruan/belajar.json pembaruan/arsip
           if git diff --cached --quiet; then
             echo "Tidak ada perubahan."
             exit 0
