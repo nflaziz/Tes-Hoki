@@ -1,8 +1,17 @@
 <!DOCTYPE html>
-<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Prediksi Tujuh Liga Eropa</title><style>:root{color-scheme:light dark;--color-fg:#1d1d1b;--color-fg-muted:#66645e;--color-bg:#fff;--color-panel:#f7f6f2;--color-border-line:#dddad0;--color-ok:#2c7a3f;--color-bad:#b3372c;--color-warn:#b5811c;--cds-chart-muted:#b9b6ab;--font-anthropic-sans:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--font-anthropic-serif:Georgia,"Times New Roman",serif;--cds-font-size-caption:13px;--cds-font-size-body:15px;--cds-font-size-heading:17px;--cds-font-size-title:27px;--cds-font-weight-medium:600;--cds-gap-sm:8px;--cds-gap-md:12px;--cds-gap-lg:20px;--cds-pad-lg:16px;--cds-radius:10px;--c1:#2f6db5;--c2:#c9682a}
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://api.github.com; base-uri 'none'; form-action 'none'"><meta name="referrer" content="no-referrer"><meta name="diperbarui" content="{{WAKTU}}"><title>Prediksi Tujuh Liga Eropa</title><style>:root{color-scheme:light dark;--color-fg:#1d1d1b;--color-fg-muted:#66645e;--color-bg:#fff;--color-panel:#f7f6f2;--color-border-line:#dddad0;--color-ok:#2c7a3f;--color-bad:#b3372c;--color-warn:#b5811c;--cds-chart-muted:#b9b6ab;--font-anthropic-sans:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--font-anthropic-serif:Georgia,"Times New Roman",serif;--cds-font-size-caption:13px;--cds-font-size-body:15px;--cds-font-size-heading:17px;--cds-font-size-title:27px;--cds-font-weight-medium:600;--cds-gap-sm:8px;--cds-gap-md:12px;--cds-gap-lg:20px;--cds-pad-lg:16px;--cds-radius:10px;--c1:#2f6db5;--c2:#c9682a}
 @media(prefers-color-scheme:dark){:root{--color-fg:#eceae4;--color-fg-muted:#a5a298;--color-bg:#1b1b19;--color-panel:#262623;--color-border-line:#3d3c37;--color-ok:#74c087;--color-bad:#ee8a7e;--color-warn:#d9a441;--cds-chart-muted:#77746a;--c1:#6ea4e4;--c2:#e58f55}}
 body{margin:0;padding:20px 16px 40px;background:var(--color-bg)}
 .dash-select{font:inherit;font-size:16px;color:var(--color-fg);background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:8px;padding:7px 10px}
+.pb{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin-top:14px}
+.pb button,.pbd button,.pbd .tb{font:600 15px/1.2 var(--font-anthropic-sans);min-height:44px;padding:0 18px;border-radius:10px;border:1px solid var(--color-border-line);background:var(--color-panel);color:var(--color-fg);cursor:pointer;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
+.pb button.ut,.pbd .ut{background:var(--color-fg);color:var(--color-bg);border-color:var(--color-fg)}
+.pb button:disabled{opacity:.55;cursor:default}
+.pbd{max-width:460px;width:calc(100% - 32px);box-sizing:border-box;border:1px solid var(--color-border-line);border-radius:14px;padding:20px;background:var(--color-bg);color:var(--color-fg);font:15px/1.5 var(--font-anthropic-sans)}
+.pbd::backdrop{background:rgba(0,0,0,.5)}
+.pbd h2{font-size:18px;margin:0 0 8px}.pbd p{margin:0 0 12px}.pbd ol{margin:0 0 14px;padding-left:20px}.pbd li{margin-bottom:8px}
+.pbd input{width:100%;box-sizing:border-box;font-size:16px;padding:11px;border-radius:8px;border:1px solid var(--color-border-line);background:var(--color-panel);color:var(--color-fg)}
+.pbd .ak{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.pbd .er{color:var(--color-bad);margin:8px 0 0}.pbd .kc{font-size:13px;color:var(--color-fg-muted)}
 .kaki{max-width:1080px;margin:28px auto 0;font:13px/1.5 var(--font-anthropic-sans);color:var(--color-fg-muted)}</style></head><body>
 <style>
 .lp{max-width:1080px;margin:0 auto;display:flex;flex-direction:column;gap:var(--cds-gap-lg);color:var(--color-fg);font-family:var(--font-anthropic-sans);font-size:var(--cds-font-size-body);line-height:1.45}
@@ -63,6 +72,7 @@ body{margin:0;padding:20px 16px 40px;background:var(--color-bg)}
 <h1 id="judul">Prediksi Tujuh Liga Eropa</h1>
 <p class="lead" data-draw="lead">—</p>
 <p class="cap" style="margin-top:6px">Hasil laga sampai <span data-draw="sampai">—</span>. Jam dalam WIB.</p>
+<div class="pb"><button type="button" class="ut" id="pb-tombol">Perbarui data</button><span class="cap" id="pb-status" role="status">Terakhir diperbarui {{WAKTU}} WIB</span></div>
 </header>
 <div class="lp-row"><label>Liga <select class="dash-select lp-liga" aria-label="Pilih liga"><option value="">Semua liga</option><option>Liga Inggris</option><option>La Liga</option><option>Serie A</option><option>Bundesliga</option><option>Ligue 1</option><option>Eredivisie</option><option>Primeira Liga</option></select></label></div>
 <nav class="lp-tabs" role="tablist" aria-label="Bagian">
@@ -150,7 +160,22 @@ body{margin:0;padding:20px 16px 40px;background:var(--color-bg)}
 </section>
 </div>
 
-<footer class="kaki">Sumber: Football-Data.co.uk (hasil dan odds), Fantasy Premier League (pemain), ESPN (jadwal). Diperbarui {{WAKTU}} WIB, otomatis setiap Selasa dan Jumat.</footer>
+<dialog class="pbd" id="pb-dialog" aria-labelledby="pb-judul">
+<h2 id="pb-judul">Aktifkan tombol di perangkat ini</h2>
+<p>Khusus pemilik website, cukup sekali.</p>
+<ol>
+<li><a href="https://github.com/settings/personal-access-tokens/new?name=Tombol+Perbarui+Tes-Hoki&amp;description=Menjalankan+pembaruan+prediksi&amp;target_name=nflaziz&amp;expires_in=90&amp;actions=write" target="_blank" rel="noopener" style="color:inherit">Buat kunci di GitHub</a>. Nama dan izinnya sudah terisi.</li>
+<li>Di <b>Repository access</b>, pilih <b>Only select repositories</b>, lalu <b>Tes-Hoki</b>.</li>
+<li>Pastikan izinnya hanya <b>Actions: Read and write</b>, lalu tekan <b>Generate token</b>.</li>
+<li>Salin kuncinya dan tempel di sini.</li>
+</ol>
+<label for="pb-kunci" class="kc">Kunci GitHub</label>
+<input id="pb-kunci" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="github_pat_…">
+<p class="er" id="pb-galat" role="alert" hidden></p>
+<div class="ak"><button type="button" class="ut" id="pb-simpan">Simpan dan perbarui</button><button type="button" id="pb-tutup">Tutup</button></div>
+<p class="kc" style="margin:14px 0 0">Kunci hanya disimpan di browser ini dan hanya dikirim ke GitHub. Jangan aktifkan di perangkat orang lain.<br>Tidak mau memakai kunci? <a href="https://github.com/nflaziz/Tes-Hoki/actions/workflows/perbarui.yml" target="_blank" rel="noopener" style="color:inherit">Buka GitHub</a>, lalu tekan <b>Run workflow</b>.</p>
+</dialog>
+<footer class="kaki">Sumber: Football-Data.co.uk (hasil dan odds), Fantasy Premier League (pemain), ESPN (jadwal). Diperbarui {{WAKTU}} WIB, otomatis setiap Selasa dan Jumat. <button type="button" id="pb-hapus" hidden style="all:unset;cursor:pointer;text-decoration:underline">Hapus kunci dari perangkat ini</button></footer>
 <script>const DATA=/*DATA*/;
 const gambar={};window.dash={colors:['var(--c1)','var(--c2)'],data:id=>({status:'ok',data:DATA[id]}),setLink:t=>history.replaceState(null,'','#'+t),
 draw(n,f){if(f)gambar[n]=f;document.querySelectorAll('[data-draw="'+n+'"]').forEach(e=>gambar[n](e));}};</script>
@@ -215,4 +240,57 @@ dash.draw('riw',el=>{const D=rows('riwayat',el);if(D)el.replaceChildren(...D.fil
 if(location.hash.length>1)go(location.hash.slice(1),false);
 </script>
 
+<script>
+(()=>{
+const API='https://api.github.com/repos/nflaziz/Tes-Hoki/actions/workflows/perbarui.yml',KUNCI='tes-hoki-kunci';
+const $=i=>document.getElementById(i),tombol=$('pb-tombol'),status=$('pb-status'),dlg=$('pb-dialog'),isi=$('pb-kunci'),galat=$('pb-galat'),hapus=$('pb-hapus');
+const JEDA=window.__jeda||10000,tunggu=t=>new Promise(r=>setTimeout(r,t)),awal=status.textContent;
+const versi=document.querySelector('meta[name=diperbarui]').content;
+let mem='';
+const baca=()=>{try{return localStorage.getItem(KUNCI)||mem;}catch{return mem;}};
+const tulis=v=>{mem=v;try{v?localStorage.setItem(KUNCI,v):localStorage.removeItem(KUNCI);}catch{}hapus.hidden=!v;};
+hapus.hidden=!baca();
+const buka=g=>{galat.textContent=g||'';galat.hidden=!g;isi.value='';if(!dlg.open)dlg.showModal();};
+const minta=(u,o={})=>fetch(API+u,{...o,cache:'no-store',headers:{Accept:'application/vnd.github+json',Authorization:'Bearer '+baca()}});
+const kata=t=>{status.textContent=t;};
+async function jalan(){
+ tombol.disabled=true;kata('Menghubungi GitHub…');
+ const mulai=Date.now();
+ try{
+  let r=await minta('/runs?per_page=1');
+  if(r.status===401){tulis('');kata(awal);buka('Kunci tidak dikenali atau sudah kedaluwarsa. Buat kunci baru, lalu tempel lagi.');return;}
+  if(!r.ok)throw 0;
+  let run=(await r.json()).workflow_runs[0];const lama=run?run.id:0;
+  // kalau pembaruan sedang berjalan, ikuti yang itu saja
+  if(!run||run.status==='completed'){
+   r=await minta('/dispatches',{method:'POST',body:JSON.stringify({ref:'main'})});
+   if([401,403,404].includes(r.status)){tulis('');kata(awal);buka('Kunci ini tidak punya izin. Pastikan repo Tes-Hoki dipilih dan izin Actions diatur ke Read and write.');return;}
+   if(!r.ok)throw 0;run=null;
+  }
+  for(;;){
+   const m=Math.floor((Date.now()-mulai)/60000);
+   kata('Sedang memperbarui, biasanya 3–5 menit'+(m?` (sudah ${m} menit)`:'')+'. Boleh ditinggal.');
+   if(Date.now()-mulai>25*60000){kata('Pembaruan belum selesai. Coba muat ulang halaman nanti.');return;}
+   await tunggu(JEDA);
+   try{r=await minta('/runs?per_page=1');if(!r.ok)continue;const x=(await r.json()).workflow_runs[0];if(!x||(!run&&x.id===lama))continue;run=x;}catch{continue;}
+   if(run.status==='completed')break;
+  }
+  if(run.conclusion!=='success'){kata('Pembaruan gagal. Data lama tetap dipakai. Lihat penyebabnya di tab Actions GitHub.');return;}
+  kata('Data selesai dihitung. Menunggu website terbit…');
+  for(let k=0;k<30;k++){
+   try{const t=await(await fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'})).text();const v=new DOMParser().parseFromString(t,'text/html').querySelector('meta[name=diperbarui]');
+    if(v&&v.content!==versi){location.replace(location.pathname+'?v='+Date.now()+location.hash);return;}}catch{}
+   await tunggu(JEDA);
+  }
+  kata('Pembaruan selesai. Muat ulang halaman beberapa menit lagi.');
+ }catch{kata('GitHub tidak bisa dihubungi. Cek internet Anda, lalu coba lagi.');}
+ finally{tombol.disabled=false;}
+}
+tombol.addEventListener('click',()=>baca()?jalan():buka());
+$('pb-tutup').addEventListener('click',()=>dlg.close());
+const simpan=()=>{const v=isi.value.trim();if(!/^(github_pat_|ghp_)[A-Za-z0-9_]{20,}$/.test(v)){galat.textContent='Kunci harus diawali github_pat_. Salin seluruhnya dari GitHub.';galat.hidden=false;return;}tulis(v);isi.value='';dlg.close();jalan();};
+$('pb-simpan').addEventListener('click',simpan);isi.addEventListener('keydown',e=>{if(e.key==='Enter')simpan();});
+hapus.addEventListener('click',()=>{tulis('');kata('Kunci sudah dihapus dari perangkat ini.');});
+})();
+</script>
 </body></html>
