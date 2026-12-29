@@ -233,5 +233,240 @@
 85
 ]
 ]
+},
+"2026-12-30": {
+"8": [
+[
+"SP1|2627|Real Madrid|Getafe",
+"1",
+89
+],
+[
+"I1|2627|Roma|Frosinone",
+"O1.5",
+93
+],
+[
+"SP1|2627|Espanol|Barcelona",
+"2",
+84
+],
+[
+"I1|2627|Inter|Sassuolo",
+"O1.5",
+89
+],
+[
+"E0|2627|Arsenal|Ipswich",
+"1",
+82
+],
+[
+"E0|2627|Aston Villa|Liverpool",
+"O1.5",
+88
+],
+[
+"E0|2627|Liverpool|Coventry",
+"1",
+78
+],
+[
+"F1|2627|Lens|Paris SG",
+"O1.5",
+87
+]
+],
+"10": [
+[
+"SP1|2627|Real Madrid|Getafe",
+"1",
+89
+],
+[
+"I1|2627|Roma|Frosinone",
+"O1.5",
+93
+],
+[
+"SP1|2627|Espanol|Barcelona",
+"2",
+84
+],
+[
+"I1|2627|Inter|Sassuolo",
+"O1.5",
+89
+],
+[
+"E0|2627|Arsenal|Ipswich",
+"1",
+82
+],
+[
+"E0|2627|Aston Villa|Liverpool",
+"O1.5",
+88
+],
+[
+"E0|2627|Liverpool|Coventry",
+"1",
+78
+],
+[
+"F1|2627|Lens|Paris SG",
+"O1.5",
+87
+],
+[
+"I1|2627|Como|Lecce",
+"1",
+76
+],
+[
+"SP1|2627|Santander|Ath Bilbao",
+"O1.5",
+86
+]
+],
+"12": [
+[
+"SP1|2627|Real Madrid|Getafe",
+"1",
+89
+],
+[
+"I1|2627|Roma|Frosinone",
+"O1.5",
+93
+],
+[
+"SP1|2627|Espanol|Barcelona",
+"2",
+84
+],
+[
+"I1|2627|Inter|Sassuolo",
+"O1.5",
+89
+],
+[
+"E0|2627|Arsenal|Ipswich",
+"1",
+82
+],
+[
+"E0|2627|Aston Villa|Liverpool",
+"O1.5",
+88
+],
+[
+"E0|2627|Liverpool|Coventry",
+"1",
+78
+],
+[
+"F1|2627|Lens|Paris SG",
+"O1.5",
+87
+],
+[
+"I1|2627|Como|Lecce",
+"1",
+76
+],
+[
+"SP1|2627|Santander|Ath Bilbao",
+"O1.5",
+86
+],
+[
+"F1|2627|Paris FC|Le Havre",
+"1",
+73
+],
+[
+"E0|2627|Brighton|Man United",
+"O1.5",
+85
+]
+],
+"15": [
+[
+"SP1|2627|Real Madrid|Getafe",
+"1",
+89
+],
+[
+"SP1|2627|Espanol|Barcelona",
+"2",
+84
+],
+[
+"I1|2627|Roma|Frosinone",
+"O1.5",
+93
+],
+[
+"E0|2627|Arsenal|Ipswich",
+"1",
+82
+],
+[
+"I1|2627|Inter|Sassuolo",
+"O1.5",
+89
+],
+[
+"E0|2627|Liverpool|Coventry",
+"1",
+78
+],
+[
+"E0|2627|Aston Villa|Liverpool",
+"O1.5",
+88
+],
+[
+"I1|2627|Como|Lecce",
+"1",
+76
+],
+[
+"F1|2627|Lens|Paris SG",
+"O1.5",
+87
+],
+[
+"F1|2627|Paris FC|Le Havre",
+"1",
+73
+],
+[
+"SP1|2627|Santander|Ath Bilbao",
+"O1.5",
+86
+],
+[
+"I1|2627|Parma|Napoli",
+"2",
+70
+],
+[
+"E0|2627|Brighton|Man United",
+"O1.5",
+85
+],
+[
+"E0|2627|Fulham|Arsenal",
+"2",
+67
+],
+[
+"E0|2627|Man City|Tottenham",
+"O1.5",
+85
+]
+]
 }
 }
