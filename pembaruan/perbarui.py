@@ -2,22 +2,32 @@
 
 Kalau data tidak lengkap atau hasilnya janggal, skrip berhenti dengan galat
 dan index.html yang lama tidak disentuh.
+
+Model sendiri = Dixon-Coles dari gol, Dixon-Coles dari campuran gol, xG, dan tembakan,
+serta Elo. Peluang utama = odds bandar yang dikoreksi, ditambah model sendiri dengan
+bobot yang dihitung ulang tiap pembaruan. Bobotnya nol selama model tidak menambah
+ketepatan. Laga yang belum punya odds memakai model sendiri saja.
 """
 import datetime as dt, difflib, io, json, sys, time, unicodedata, urllib.error, urllib.request, gzip
 from pathlib import Path
 import numpy as np, pandas as pd
+from scipy.optimize import minimize
 from sklearn.linear_model import LogisticRegression
 from model import fit_dc, dc_prob, walk_dc, elo, roster, res, ll
-from nama_tim import M, SHOW, FPL
+from nama_tim import M, SHOW, FPL, XG
 
 DIR = Path(__file__).resolve().parent
 CACHE = DIR / 'cache'
 KELUARAN = DIR.parent / 'index.html'
 RINGKAS = DIR / 'ringkasan.json'
 
-# Setelan dipilih dari Liga Inggris 2021-24 dan dipakai apa adanya di semua liga.
-XI, LAM, BOBOT_GOL, C = .005, 1, .5, 1
-LIGA = {'E0': ('Liga Inggris', None), 'SP1': ('La Liga', 'esp.1'), 'I1': ('Serie A', 'ita.1'),
+# Setelan dipilih dari musim 2021-24 di tujuh liga, lalu diuji di musim 2024-25 ke atas.
+GOL = (.002, 3)                  # peluruhan waktu, ridge
+CAMPUR = (.004, 1)
+W_GOL, W_TEMBAK, W_XG = .25, .25, .5
+C = .1
+ARSIP_XG = {'E0': 'epl', 'SP1': 'la-liga', 'I1': 'serie-a', 'D1': 'bundesliga', 'F1': 'ligue-1'}
+LIGA = {'E0': ('Liga Inggris', 'eng.1'), 'SP1': ('La Liga', 'esp.1'), 'I1': ('Serie A', 'ita.1'),
         'D1': ('Bundesliga', 'ger.1'), 'F1': ('Ligue 1', 'fra.1'), 'N1': ('Eredivisie', 'ned.1'),
         'P1': ('Primeira Liga', 'por.1')}
 MULAI, UJI = 2014, 2024          # musim pertama data, musim pertama rekam jejak
@@ -73,26 +83,96 @@ def muat_liga(l, th):
         R.append(pd.DataFrame(dict(
             season=kode(t), date=pd.to_datetime(x.Date, dayfirst=True, format='mixed'),
             home=x.HomeTeam.str.strip(), away=x.AwayTeam.str.strip(),
-            hg=x.FTHG.astype(float), ag=x.FTAG.astype(float), hs=q('HST'), as_=q('AST'),
+            hg=x.FTHG.astype(float), ag=x.FTAG.astype(float), hs=q('HST'), as_=q('AST'), hx=q('HxG'), ax=q('AxG'),
             oh=q('AvgH', 'BbAvH'), od=q('AvgD', 'BbAvD'), oa=q('AvgA', 'BbAvA'))))
     d = pd.concat(R)
     if d.duplicated(['season', 'home', 'away']).any():
         raise SystemExit(f'Ada laga ganda di data {l}')
+    d = tambah_xg(d, l)
     return d.sort_values(['date', 'home'], kind='stable').reset_index(drop=True)
 
 
-def campur_tembakan(d):
-    """Gabungkan gol dengan tembakan tepat sasaran yang disetarakan ke gol."""
-    k = d.hs.notna() & d.as_.notna()
-    r = (d.hg[k].sum() + d.ag[k].sum()) / (d.hs[k].sum() + d.as_[k].sum())
+def tambah_xg(d, l):
+    """xG musim 2017-18 sampai 2025-26 dari arsip Understat. Musim berikutnya dari Football-Data."""
+    if l not in ARSIP_XG:
+        return d
+    F = []
+    for t in range(2017, 2026):
+        f = CACHE / f'xg_{l}_{kode(t)}.csv'
+        if not f.exists():
+            try:
+                b = ambil(f'https://www.xgtables.io/history/{ARSIP_XG[l]}/{t}/fixtures.csv')
+                x = pd.read_csv(io.BytesIO(b))
+                x.loc[x.totals_unreliable.astype(str).str.lower() == 'true', ['home_xg', 'away_xg']] = np.nan
+                x = x[['home', 'away', 'home_xg', 'away_xg']]
+            except Exception as e:
+                print(f'::warning::Arsip xG {l} {kode(t)} tidak bisa diambil, memakai tembakan sebagai gantinya: {e}')
+                continue
+            CACHE.mkdir(exist_ok=True)
+            x.to_csv(f, index=False)
+        F.append(pd.read_csv(f).assign(season=kode(t)))
+    if not F:
+        return d
+    F = pd.concat(F)
+    F['home'], F['away'] = F.home.replace(XG), F.away.replace(XG)
+    d = d.merge(F.drop_duplicates(['season', 'home', 'away']), how='left', on=['season', 'home', 'away'])
+    d['hx'], d['ax'] = d.hx.fillna(d.home_xg), d.ax.fillna(d.away_xg)
+    return d.drop(columns=['home_xg', 'away_xg'])
+
+
+def campur(d):
+    """Gabungkan gol, tembakan tepat sasaran, dan xG. Data yang kosong diganti komponen lain."""
+    ks = d.hs.notna() & d.as_.notna()
+    kx = d.hx.notna() & d.ax.notna()
+    r = (d.hg[ks].sum() + d.ag[ks].sum()) / (d.hs[ks].sum() + d.as_[ks].sum())
     e = d.copy()
-    e.loc[k, 'hg'] = BOBOT_GOL * d.hg[k] + (1 - BOBOT_GOL) * r * d.hs[k]
-    e.loc[k, 'ag'] = BOBOT_GOL * d.ag[k] + (1 - BOBOT_GOL) * r * d.as_[k]
+    for g, s, x in (('hg', 'hs', 'hx'), ('ag', 'as_', 'ax')):
+        t = np.where(ks, r * d[s], d[g])
+        e[g] = np.where(kx, W_GOL * d[g] + W_TEMBAK * t + W_XG * d[x], .5 * d[g] + .5 * t)
     return e
 
 
 fitur = lambda P: np.c_[np.log(P[:, 0] / P[:, 1]), np.log(P[:, 2] / P[:, 1])]
-kalibrasi = lambda P, y: LogisticRegression(C=C, max_iter=2000).fit(fitur(P), y)
+
+
+def dari_odds(O):
+    """Odds desimal -> peluang tanpa margin bandar."""
+    q = 1 / np.asarray(O, float)
+    return q / q.sum(1, keepdims=True)
+
+
+class Penggabung:
+    """Regresi logistik multinomial dengan konstanta per liga."""
+    def __init__(self, X, liga, y):
+        self.m = LogisticRegression(C=C, max_iter=4000).fit(self.x(X, liga), y)
+
+    @staticmethod
+    def x(X, liga):
+        return np.c_[X, (np.asarray(liga)[:, None] == np.array(list(LIGA))[None]).astype(float)]
+
+    def __call__(self, X, liga):
+        return self.m.predict_proba(self.x(X, liga))
+
+
+class Gabungan:
+    """log peluang = a * odds + b * model + koreksi, dengan a dan b tidak boleh negatif.
+
+    Bobot negatif membuat hasil keluar dari rentang odds dan model, jadi dilarang.
+    """
+    def __init__(self, PO, PM, y):
+        o, m, n = fitur(PO), fitur(PM), np.arange(len(y))
+        self.q = minimize(lambda q: -np.log(self.hitung(q, o, m)[n, y]).mean(), [.9, .1, 0, 0], method='L-BFGS-B',
+                          bounds=[(0, None)] * 2 + [(None, None)] * 2).x
+        self.bobot_model = float(self.q[1] / self.q[:2].sum())
+
+    @staticmethod
+    def hitung(q, o, m):
+        z = np.c_[q[0] * o[:, 0] + q[1] * m[:, 0] + q[2], np.zeros(len(o)), q[0] * o[:, 1] + q[1] * m[:, 1] + q[3]]
+        e = np.exp(z - z.max(1, keepdims=True))
+        return e / e.sum(1, keepdims=True)
+
+    def __call__(self, PO, PM):
+        return self.hitung(self.q, fitur(PO), fitur(PM))
 
 
 def persen(v):
@@ -119,13 +199,32 @@ def cocokkan(nama, tim):
     return p[m[0]] if m else None
 
 
+def baca_odds(c):
+    """Odds menang-seri-kalah dari ESPN (format Amerika) -> desimal, atau None kalau tidak wajar."""
+    def des(v):
+        v = str(v).upper().replace('+', '')
+        v = 100. if v in ('EVEN', 'EV') else float(v)
+        return 1 + (v / 100 if v > 0 else 100 / -v)
+    for q in c.get('odds') or []:
+        try:
+            m = q['moneyline']
+            z = [m[k].get('close') or m[k]['open'] for k in ('home', 'away')]
+            seri = q['drawOdds']['moneyLine'] if q.get('drawOdds') else (m['draw'].get('close') or m['draw']['open'])['odds']
+            o = (des(z[0]['odds']), des(seri), des(z[1]['odds']))
+        except (KeyError, TypeError, ValueError, ZeroDivisionError, AttributeError):
+            continue
+        if min(o) > 1 and 1 < sum(1 / v for v in o) < 1.25:
+            return o
+    return None
+
+
 def jadwal_espn(es, now, tim):
     ev = {}
     for k in (0, 1):
         t = now.year * 12 + now.month - 1 + k
         j = json.loads(ambil(f'https://site.api.espn.com/apis/site/v2/sports/soccer/{es}/scoreboard?dates={t // 12}{t % 12 + 1:02d}'))
         ev.update({x['id']: x for x in j.get('events', [])})
-    out = []
+    out, odds = [], {}
     for x in ev.values():
         c = x['competitions'][0]
         if x['status']['type']['state'] != 'pre' or not c.get('timeValid', True) or x['status']['type']['name'] != 'STATUS_SCHEDULED':
@@ -134,9 +233,12 @@ def jadwal_espn(es, now, tim):
         h, a = (cocokkan(n[s], tim) for s in ('home', 'away'))
         if h and a and h != a:
             out.append((dt.datetime.fromisoformat(x['date'][:16]), h, a))
+            o = baca_odds(c)
+            if o:
+                odds[h, a] = o
         else:
             print(f'::warning::Nama tim belum dikenali, laga dilewati: {n}')
-    return out
+    return out, odds
 
 
 POS = {1: 'Kiper', 2: 'Bek', 3: 'Gelandang', 4: 'Penyerang'}
@@ -216,30 +318,60 @@ def main():
     jad_e0, absen, pemain, inti = data_fpl(now)
     laga, tim, riw, uji, kal, gab, jumlah = [], [], [], [], [], [], {}
 
+    # Langkah 1: hitung model dasar di tiap liga
+    B, X = {}, []
     for l, (nm, es) in LIGA.items():
         d = semua[l]
-        y, e, ro = res(d), campur_tembakan(d), roster(d)
         cur = d[d.season == kini]
         jumlah[nm] = len(cur)
         if lama.get('musim') == kini and len(cur) < lama['laga'].get(nm, 0):
             raise SystemExit(f'Jumlah laga {nm} berkurang dari {lama["laga"][nm]} ke {len(cur)}')
+        S = sorted(d.season.unique())
+        y, e, (el, R) = res(d), campur(d), elo(d, 20, 30, 0)
+        g, m = walk_dc(d, S[3:], *GOL), walk_dc(e, S[3:], *CAMPUR)
+        i = g.index
+        O = d.loc[i, ['oh', 'od', 'oa']].values
+        ada = np.isfinite(O).all(1) & (np.nan_to_num(O) > 1).all(1)
+        pasar = np.full((len(i), 3), np.nan)
+        pasar[ada] = dari_odds(O[ada])
+        F = np.c_[fitur(g.loc[i].values), fitur(m.loc[i].values), el[i].values / 200]
+        B[l] = dict(d=d, e=e, y=y, R=R, cur=cur)
+        X.append((np.full(len(i), l), i.values, d.season[i].values, y[i], F, pasar))
+        print(f'{nm}: {len(cur)} laga musim ini, terakhir {cur.date.max().date()}', flush=True)
+    Lg, Ix, Ms, Y, F, Pasar = (np.concatenate(z) for z in zip(*X))
+    ada = np.isfinite(Pasar[:, 0])
+
+    # Langkah 2: rekam jejak, tiap musim hanya memakai musim sebelumnya
+    PM = np.full((len(F), 3), np.nan)
+    PG = PM.copy()
+    for s in sorted(set(Ms))[2:]:
+        t, i = Ms < s, Ms == s
+        PM[i] = Penggabung(F[t], Lg[t], Y[t])(F[i], Lg[i])
+    siap = ada & np.isfinite(PM[:, 0])
+    for s in uji_m:
+        t, i = siap & (Ms < s), siap & (Ms == s)
+        PG[Ms == s] = PM[Ms == s]
+        PG[i] = Gabungan(Pasar[t], PM[t], Y[t])(Pasar[i], PM[i])
+    model_sendiri = Penggabung(F[Ms < kini], Lg[Ms < kini], Y[Ms < kini])
+    t = siap & (Ms < kini)
+    model_gabung = Gabungan(Pasar[t], PM[t], Y[t])
+    print(f'Bobot odds {model_gabung.q[0]:.3f}, bobot model {model_gabung.q[1]:.3f}', flush=True)
+
+    # Langkah 3: kekuatan tim, klasemen, dan laga berikutnya
+    for l, (nm, es) in LIGA.items():
+        d, e, y, R, cur = (B[l][k] for k in ('d', 'e', 'y', 'R', 'cur'))
+        ro = roster(d)
         S = sorted(ro)
         T = ro[kini] | set(cur.away)
-        H = walk_dc(e, S[3:], XI, LAM)
-        P = pd.concat([pd.DataFrame(kalibrasi(H[d.season[H.index].values < s].values, y[H.index[d.season[H.index].values < s]])
-                                    .predict_proba(fitur(H[d.season[H.index].values == s].values)), index=H.index[d.season[H.index].values == s]) for s in uji_m])
-        _, R = elo(d, 20, 30, 0)
-
-        # kekuatan tim saat ini
         hari = pd.Timestamp((now + WIB).date())
-        tr = e[(e.date >= hari - pd.Timedelta(days=1460)) & (e.date < hari)]
-        tm = sorted(set(tr.home) | set(tr.away) | T)
-        ix, p = fit_dc(tr, hari, tm, XI, LAM, T - ro[S[-2]])
-        n, mu = len(tm), p[2 * len(tm)]
-        t0 = H.index[d.season[H.index].values < kini]
-        kl = kalibrasi(H.loc[t0].values, y[t0])
 
-        # klasemen
+        def latih(data, xi, lam):
+            tr = data[(data.date >= hari - pd.Timedelta(days=1460)) & (data.date < hari)]
+            return fit_dc(tr, hari, sorted(set(tr.home) | set(tr.away) | T), xi, lam, T - ro[S[-2]])
+        ig, pg = latih(d, *GOL)
+        ix, p = latih(e, *CAMPUR)
+        n, mu = len(ix), p[2 * len(ix)]
+
         tb = {t: dict(main=0, poin=0, gm=0, gk=0, s=0., f=[]) for t in T}
         for m in cur.itertuples():
             for t, g, k, s in ((m.home, m.hg, m.ag, m.hs), (m.away, m.ag, m.hg, m.as_)):
@@ -253,9 +385,10 @@ def main():
                             elo=round(R[t]), serang=round(float(np.exp(mu + p[ix[t]])), 2), bertahan=round(float(np.exp(mu - p[n + ix[t]])), 2),
                             sot=round(w['s'] / max(w['main'], 1), 1)))
 
-        # dua laga berikutnya tiap tim
-        jad = jad_e0 if l == 'E0' else jadwal_espn(es, now, T)
-        cnt, nu = {t: 0 for t in T}, 0
+        jad, odds = jadwal_espn(es, now, T)
+        if l == 'E0':
+            jad = jad_e0
+        cnt, nu, no = {t: 0 for t in T}, 0, 0
         for u, h, a in sorted(f for f in jad if f[0] > now):
             if h not in T or a not in T:
                 print(f'::warning::{nm}: laga {h} v {a} dilewati, tim belum dikenali')
@@ -265,46 +398,49 @@ def main():
                 continue
             nu += 1
             k = u + WIB
-            v = persen(kl.predict_proba(fitur(np.array([dc_prob(ix, p, h, a)])))[0])
+            f = np.c_[fitur(np.array([dc_prob(ig, pg, h, a)])), fitur(np.array([dc_prob(ix, p, h, a)])), (R[h] - R[a] + 30) / 200]
+            pm = model_sendiri(f, [l])
+            vm = persen(pm[0])
+            v, vo = vm, None
+            if (h, a) in odds:
+                po = dari_odds([odds[h, a]])
+                vo, no = persen(po[0]), no + 1
+                v = persen(model_gabung(po, pm)[0])
             j = int(np.argmax(v))
+            nama = [tampil(h), 'Seri', tampil(a)]
             x = (inti(h, k.date()), inti(a, k.date())) if l == 'E0' else None
             laga.append(dict(id=f'{l}-{nu}', liga=nm, putaran=g, kick=k.strftime('%Y-%m-%dT%H:%M'), hari=f'{HARI[k.weekday()]}, {tgl(k)}',
-                             jam=k.strftime('%H.%M'), tuan=tampil(h), tamu=tampil(a), p1=v[0], px=v[1], p2=v[2],
-                             unggul=[tampil(h), 'Seri', tampil(a)][j], peluang=v[j],
+                             jam=k.strftime('%H.%M'), tuan=nama[0], tamu=nama[2], p1=v[0], px=v[1], p2=v[2],
+                             m1=vm[0], mx=vm[1], m2=vm[2], o1=vo[0] if vo else None, ox=vo[1] if vo else None, o2=vo[2] if vo else None,
+                             beda=bool(vo) and int(np.argmax(vm)) != int(np.argmax(vo)),
+                             unggul=nama[j], peluang=v[j],
                              yakin='Kuat' if v[j] >= 60 else 'Sedang' if v[j] >= 50 else 'Tipis', elo1=round(R[h]), elo2=round(R[a]),
                              form1=form[h], form2=form[a], absen1=len(x[0]) if x else None, absen2=len(x[1]) if x else None,
                              nama1=', '.join(x[0]) if x else '', nama2=', '.join(x[1]) if x else ''))
+        print(f'{nm}: {nu} laga diprediksi, {no} dengan odds', flush=True)
 
-        # rekam jejak; laga tanpa odds dikeluarkan dari perbandingan
-        O = 1 / d.loc[P.index, ['oh', 'od', 'oa']]
-        ada = O.notna().all(axis=1).values
-        ini = d.season[P.index].values == kini
-        V = P.values
-        gab.append((nm, V[ada].argmax(1), O.values[ada].argmax(1), y[P.index][ada], ini[ada], V[ada].max(1)))
-        for k in P.index[ini][::-1]:
-            v, m = P.loc[k].values, d.loc[k]
+        z = (Lg == l) & np.isin(Ms, uji_m)
+        q = z & ada                      # hanya laga yang punya odds, supaya perbandingannya adil
+        gab.append((nm, PG[q].argmax(1), PM[q].argmax(1), Pasar[q].argmax(1), Y[q], Ms[q] == kini, PG[q].max(1)))
+        for k in np.where(z & (Ms == kini))[0][::-1]:
+            v, m = PG[k], d.loc[Ix[k]]
             j = int(v.argmax())
-            riw.append(dict(no=f'{l}{k}', liga=nm, urut=m.date.strftime('%Y-%m-%d'), tgl=tgl(m.date), tuan=tampil(m.home),
+            riw.append(dict(no=f'{l}{Ix[k]}', liga=nm, urut=m.date.strftime('%Y-%m-%d'), tgl=tgl(m.date), tuan=tampil(m.home),
                             skor=f'{int(m.hg)}-{int(m.ag)}', tamu=tampil(m.away), tebakan=[tampil(m.home), 'Seri', tampil(m.away)][j],
-                            peluang=round(v[j] * 100), hasil='Tepat' if j == y[k] else 'Meleset'))
-        print(f'{nm}: {len(cur)} laga musim ini, terakhir {cur.date.max().date()}, {nu} laga diprediksi, '
-              f'tepat {100 * (V.argmax(1) == y[P.index]).mean():.1f}% dari {len(P)}', flush=True)
+                            peluang=round(float(v[j]) * 100), hasil='Tepat' if j == Y[k] else 'Meleset'))
 
     gab.insert(0, ('Semua liga', *[np.concatenate(z) for z in list(zip(*gab))[1:]]))
     r1 = lambda q: float(round(100 * q.mean(), 1)) if len(q) else 0.
-    for nm, V, OV, Y, ini, mx in gab:
+    for nm, V, MV, OV, Y, ini, mx in gab:
         for lk, m in (('semua', np.ones(len(Y), bool)), ('ini', ini)):
-            uji.append(dict(id=f'{nm}-{lk}', liga=nm, lingkup=lk, laga=int(m.sum()), model=r1((V == Y)[m]), bandar=r1((OV == Y)[m]), kandang=r1((Y == 0)[m])))
+            uji.append(dict(id=f'{nm}-{lk}', liga=nm, lingkup=lk, laga=int(m.sum()), gabung=r1((V == Y)[m]), model=r1((MV == Y)[m]), bandar=r1((OV == Y)[m]), kandang=r1((Y == 0)[m])))
         for lo, hi, t in ((0, .4, 'Di bawah 40%'), (.4, .5, '40–49%'), (.5, .6, '50–59%'), (.6, .7, '60–69%'), (.7, 1.1, '70% ke atas')):
             m = (mx >= lo) & (mx < hi)
             if m.any():
                 kal.append(dict(id=f'{nm}-{t}', liga=nm, kelompok=t, laga=int(m.sum()), janji=r1(mx[m]), nyata=r1((V == Y)[m])))
-    # uji sekali jalan pada 29 Des 2026, tidak dihitung ulang
-    for i, v in (('tanpa', 49.7), ('dengan', 50.1)):
-        uji.append(dict(id=f'pemain-{i}', liga='Liga Inggris', lingkup='pemain', laga=930, model=v, bandar=None, kandang=None))
-
-    if not 45 <= uji[0]['model'] <= 62:
-        raise SystemExit(f'Ketepatan model janggal: {uji[0]["model"]}%')
+    for k in ('gabung', 'model'):
+        if not 45 <= uji[0][k] <= 62:
+            raise SystemExit(f'Ketepatan {k} janggal: {uji[0][k]}%')
     if any(r['p1'] + r['px'] + r['p2'] != 100 or min(r['p1'], r['px'], r['p2']) < 0 for r in laga):
         raise SystemExit('Ada peluang yang tidak berjumlah 100%')
     laga.sort(key=lambda r: (r['kick'], r['liga']))
@@ -312,12 +448,13 @@ def main():
     DATA = dict(laga=laga, tim=tim, riwayat=riw, uji=uji, keyakinan=kal, absen=absen, pemain=pemain)
     w = now + WIB
     html = (DIR / 'templat.html').read_text(encoding='utf-8')
-    for a, b in (('{{TANGGAL}}', f'{tgl(w)} {w.year}'), ('{{WAKTU}}', f'{tgl(w)} {w.year} pukul {w:%H.%M}'),
+    for a, b in (('{{BOBOT}}', f'{100 * model_gabung.bobot_model:.0f}%'), ('{{TANGGAL}}', f'{tgl(w)} {w.year}'), ('{{WAKTU}}', f'{tgl(w)} {w.year} pukul {w:%H.%M}'),
                  ('/*DATA*/', json.dumps(DATA, ensure_ascii=False, allow_nan=False, separators=(',', ':')).replace('<', '\\u003c'))):
         assert a in html, a
         html = html.replace(a, b)
     KELUARAN.write_text(html, encoding='utf-8')
     RINGKAS.write_text(json.dumps(dict(musim=kini, laga=jumlah), ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
+    print('Ketepatan:', uji[0])
     print(f'Selesai: {len(laga)} prediksi, {len(riw)} riwayat, {len(absen)} pemain absen')
 
 

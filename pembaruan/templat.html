@@ -49,6 +49,8 @@ body{margin:0;padding:20px 16px 40px;background:var(--color-bg)}
 .lp-cmp>:nth-child(3n){text-align:right}.lp-cmp>:nth-child(3n+2){text-align:center}
 .lp-form b{display:inline-block;width:1.25em;text-align:center;font-weight:var(--cds-font-weight-medium)}
 .lp .M{color:var(--color-ok)}.lp .K{color:var(--color-bad)}.lp .S{color:var(--color-fg-muted)}
+.lp-src{display:grid;grid-template-columns:1fr auto;gap:2px 10px;font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);font-variant-numeric:tabular-nums}
+.lp-beda{font-size:var(--cds-font-size-caption);color:var(--color-warn);font-weight:var(--cds-font-weight-medium)}
 .lp-abs{border-top:1px solid var(--color-border-line);padding-top:8px;font-size:var(--cds-font-size-caption)}
 .lp-abs p+p{margin-top:4px}
 .lp-scroll{overflow-x:auto}
@@ -64,6 +66,7 @@ body{margin:0;padding:20px 16px 40px;background:var(--color-bg)}
 .lp-trk s{position:absolute;top:6px;height:4px;background:var(--cds-chart-muted);opacity:.6}
 .lp-trk i{position:absolute;top:2px;width:12px;height:12px;border-radius:50%;margin-left:-6px}
 .lp-fill{height:12px;border-radius:0 3px 3px 0}
+.lp-ide p+p{margin-top:8px}
 .lp-note{border-left:3px solid var(--color-warn);padding-left:12px;max-width:68ch}
 @media print{.lp .lp-sec[hidden]{display:flex!important}.lp-sec+.lp-sec{break-before:page}.lp-tabs{display:none}}
 </style>
@@ -92,13 +95,13 @@ body{margin:0;padding:20px 16px 40px;background:var(--color-bg)}
 <p class="cap lp-w19" hidden>Peluang ini belum memperhitungkan hasil laga terdekat, jadi masih bisa berubah.</p>
 <div class="lp-cards" data-draw="cards" data-source="laga"></div>
 <div class="lp-row"><div class="lp-seg"><button class="lp-allc" aria-pressed="false">Tampilkan semua laga</button></div><span class="cap" data-draw="ncard">—</span></div>
-<p class="lp-note">Data pemain absen baru tersedia untuk Liga Inggris dan belum mengubah angka peluang. Model ini belum mengalahkan odds bandar, jadi jangan dijadikan dasar taruhan.</p>
+<p class="lp-note">Peluang besar di tiap laga berasal dari odds bandar yang dikoreksi. Laga yang belum punya odds memakai model sendiri. Ketepatannya setara bandar, bukan lebih baik, jadi jangan dijadikan dasar taruhan. Data pemain absen baru tersedia untuk Liga Inggris dan tidak mengubah angka peluang.</p>
 </section>
 
 <section class="lp-sec" id="tim" hidden>
 <div class="lp-panel" id="kekuatan" data-embeddable>
 <h2>Perkiraan gol melawan tim rata-rata</h2>
-<p class="cap">Diurutkan dari selisih terbaik. Dihitung dari gol dan tembakan tepat sasaran, dengan laga terbaru berbobot lebih besar.</p>
+<p class="cap">Diurutkan dari selisih terbaik. Dihitung dari gol, xG, dan tembakan tepat sasaran, dengan laga terbaru berbobot lebih besar.</p>
 <div class="lp-key cap"><span><i style="background:var(--lp1)"></i>Mencetak</span><span><i style="background:var(--lp2)"></i>Kebobolan</span></div>
 <div class="lp-h" data-draw="kuat" data-source="tim"></div>
 </div>
@@ -136,20 +139,26 @@ body{margin:0;padding:20px 16px 40px;background:var(--color-bg)}
 </div>
 <div class="lp-panel" id="keyakinan" data-embeddable>
 <h2>Apakah angka peluangnya bisa dipercaya</h2>
-<p class="cap">Titik yang berdekatan berarti peluang model sesuai kenyataan.</p>
-<div class="lp-key cap"><span><i style="background:var(--lp1)"></i>Peluang menurut model</span><span><i style="background:var(--lp2)"></i>Yang benar-benar tepat</span></div>
+<p class="cap">Titik yang berdekatan berarti peluang di website sesuai kenyataan.</p>
+<div class="lp-key cap"><span><i style="background:var(--lp1)"></i>Peluang di website</span><span><i style="background:var(--lp2)"></i>Yang benar-benar tepat</span></div>
 <div class="lp-h" data-draw="kal" data-source="keyakinan"></div>
 </div>
 </div>
 <div class="lp-panel" id="per-liga">
 <h2>Ketepatan per liga sejak 2024-25</h2>
-<div class="lp-scroll"><table class="lp-t" data-source="uji" data-row-key="id"><thead><tr><th data-field="liga">Liga</th><th class="n" data-field="model">Model (%)</th><th class="n" data-field="bandar">Bandar (%)</th><th class="n" data-field="kandang">Tuan<br>rumah (%)</th><th class="n" data-field="laga">Laga</th></tr></thead><tbody data-draw="perliga"></tbody></table></div>
-<p class="cap">Setelan model dipilih dari data Liga Inggris, lalu dipakai tanpa diubah di liga lain. Bandar berarti menebak favorit menurut odds rata-rata.</p>
+<div class="lp-scroll"><table class="lp-t" data-source="uji" data-row-key="id"><thead><tr><th data-field="liga">Liga</th><th class="n" data-field="gabung">Website (%)</th><th class="n" data-field="model">Model<br>sendiri (%)</th><th class="n" data-field="bandar">Bandar (%)</th><th class="n" data-field="kandang">Tuan<br>rumah (%)</th><th class="n" data-field="laga">Laga</th></tr></thead><tbody data-draw="perliga"></tbody></table></div>
+<p class="cap">Setelan dipilih dari musim 2021-24, lalu diuji di musim setelahnya. Website memakai odds yang dikoreksi. Bandar berarti menebak favorit menurut odds rata-rata.</p>
 </div>
-<div class="lp-panel" id="uji-pemain">
-<h2>Uji dampak pemain di Liga Inggris</h2>
-<p>Tanpa data pemain, tebakan tepat <span data-draw="up0" data-source="uji" data-field="model" data-where="id=pemain-tanpa">—</span>%. Dengan data pemain inti yang tidak bermain, <span data-draw="up1" data-source="uji" data-field="model" data-where="id=pemain-dengan">—</span>%.</p>
-<p class="mut">Uji ini dilakukan sekali pada 29 Des 2026 dengan 930 laga. Selisihnya masih bisa terjadi karena kebetulan, jadi peluang di halaman Prediksi belum memakainya.</p>
+<div class="lp-panel" id="uji-ide">
+<h2>Lima ide yang diuji</h2>
+<p class="cap">Diuji sekali pada 29 Des 2026 dengan laga sejak 2024-25.</p>
+<div class="lp-ide">
+<p><b class="M">Dipakai</b> <b>Odds bandar.</b> Perbaikan terbesar. Setelah odds masuk, model sendiri tidak menambah ketepatan, jadi bobotnya sekarang {{BOBOT}}. Bobot ini dihitung ulang tiap pembaruan.</p>
+<p><b class="M">Dipakai</b> <b>xG.</b> Membuat model sendiri lebih akurat, terutama di Bundesliga, Ligue 1, dan La Liga.</p>
+<p><b class="M">Dipakai</b> <b>Gabungan beberapa model.</b> Dipakai di model sendiri. Tambahannya kecil di atas xG.</p>
+<p><b class="S">Tidak dipakai</b> <b>Kelelahan.</b> Jarak istirahat dan laga Eropa tidak memperbaiki prediksi.</p>
+<p><b class="S">Tidak dipakai</b> <b>Susunan pemain.</b> Tidak terbukti membantu di lima liga, bahkan dengan susunan resmi.</p>
+</div>
 </div>
 <div class="lp-panel" id="riwayat">
 <h2>Tebakan musim ini</h2>
@@ -175,7 +184,7 @@ body{margin:0;padding:20px 16px 40px;background:var(--color-bg)}
 <div class="ak"><button type="button" class="ut" id="pb-simpan">Simpan dan perbarui</button><button type="button" id="pb-tutup">Tutup</button></div>
 <p class="kc" style="margin:14px 0 0">Kunci hanya disimpan di browser ini dan hanya dikirim ke GitHub. Jangan aktifkan di perangkat orang lain.<br>Tidak mau memakai kunci? <a href="https://github.com/nflaziz/Tes-Hoki/actions/workflows/perbarui.yml" target="_blank" rel="noopener" style="color:inherit">Buka GitHub</a>, lalu tekan <b>Run workflow</b>.</p>
 </dialog>
-<footer class="kaki">Sumber: Football-Data.co.uk (hasil dan odds), Fantasy Premier League (pemain), ESPN (jadwal). Diperbarui {{WAKTU}} WIB, otomatis setiap Selasa dan Jumat. <button type="button" id="pb-hapus" hidden style="all:unset;cursor:pointer;text-decoration:underline">Hapus kunci dari perangkat ini</button></footer>
+<footer class="kaki">Sumber: Football-Data.co.uk (hasil, odds lama, xG musim ini), ESPN (jadwal dan odds terbaru), Understat lewat xGTables (xG sampai 2025-26), Fantasy Premier League (pemain). Diperbarui {{WAKTU}} WIB, otomatis setiap Selasa dan Jumat. <button type="button" id="pb-hapus" hidden style="all:unset;cursor:pointer;text-decoration:underline">Hapus kunci dari perangkat ini</button></footer>
 <script>const DATA=/*DATA*/;
 const gambar={};window.dash={colors:['var(--c1)','var(--c2)'],data:id=>({status:'ok',data:DATA[id]}),setLink:t=>history.replaceState(null,'','#'+t),
 draw(n,f){if(f)gambar[n]=f;document.querySelectorAll('[data-draw="'+n+'"]').forEach(e=>gambar[n](e));}};</script>
@@ -218,6 +227,8 @@ dash.draw('cards',el=>{const D=rows('laga',el);if(!D)return;
    h('div',{class:'lp-vs'},side(r.tuan,'p1',r.p1,r.unggul===r.tuan),h('div',{},h('div',{class:'dr'},m('px',r.px),'%'),h('div',{class:'mut'},'Seri')),side(r.tamu,'p2',r.p2,r.unggul===r.tamu)),
    h('div',{class:'lp-bar',role:'img','aria-label':`${r.tuan} ${r.p1}%, seri ${r.px}%, ${r.tamu} ${r.p2}%`},h('div',{style:`width:${r.p1}%;background:var(--lp1)`}),h('div',{style:`width:${r.px}%;background:var(--cds-chart-muted)`}),h('div',{style:`width:${r.p2}%;background:var(--lp2)`})),
    h('div',{class:'lp-cmp'},m('elo1',r.elo1),h('span',{class:'cap'},'Elo'),m('elo2',r.elo2),form(r.form1),h('span',{class:'cap'},'5 laga terakhir'),form(r.form2)),
+   h('div',{class:'lp-src'},...(r.o1==null?[h('span',{},'Belum ada odds, memakai model sendiri'),h('span',{},'')]:[h('span',{},'Odds bandar'),h('span',{},m('o1',r.o1),' / ',m('ox',r.ox),' / ',m('o2',r.o2)),h('span',{},'Model sendiri'),h('span',{},m('m1',r.m1),' / ',m('mx',r.mx),' / ',m('m2',r.m2))])),
+   r.beda?h('div',{class:'lp-beda'},'Odds dan model beda favorit'):null,
    r.absen1==null?null:h('div',{class:'lp-abs'},h('p',{class:'cap'},r.absen1+r.absen2?'Pemain inti absen atau diragukan':'Tidak ada pemain inti yang absen atau diragukan'),abs(r.tuan,r.absen1,r.nama1),abs(r.tamu,r.absen2,r.nama2)));}));});
 
 const pair=(el,D,a,b,max,lab,d,u)=>el.replaceChildren(...D.flatMap(r=>{const x=v=>v/max*100,l=Math.min(r[a],r[b]),g=Math.max(r[a],r[b]);
@@ -232,10 +243,9 @@ dash.draw('absen',el=>{const D=rows('absen',el);if(!D)return;const L=byT(D);el.r
 dash.draw('top',el=>{const D=rows('pemain',el);if(D)el.replaceChildren(...byT(D).slice(0,20).map(r=>tr(r.pid,r.pemain,r.tim,r.posisi,[nf(r.dampak)],[nf(r.menit)],[nf(r.gol)],[nf(r.assist)],[nf(r.xgi,1)])));});
 dash.draw('topnote',el=>{const g=dash.data('pemain');if(g.status!=='ok'){el.textContent='—';return;}const n=byT(g.data).length;el.textContent=`Menampilkan ${Math.min(20,n)} dari ${n} pemain. Pilih tim untuk melihat pemain lain.`;});
 const U=(g,id)=>g.data.find(r=>r.id===id);
-for(const[n,id]of[['up0','pemain-tanpa'],['up1','pemain-dengan']])dash.draw(n,el=>{const g=dash.data('uji'),r=g.status==='ok'&&U(g,id);el.textContent=r?nf(r.model,1):'—';});
 for(const[n,k]of[['nsemua','semua'],['nini','ini']])dash.draw(n,el=>{const g=dash.data('uji'),r=g.status==='ok'&&U(g,key()+'-'+k);el.replaceChildren(r?h('span',{'data-source':'uji','data-field':'laga','data-where':'id='+encodeURIComponent(r.id)},nf(r.laga)):'—');});
-for(const k of['semua','ini'])dash.draw(k,el=>{const D=rows('uji',el);if(!D)return;const r=D.find(x=>x.id===key()+'-'+k);if(!r){el.replaceChildren();return;}el.replaceChildren(...[['Model','model'],['Favorit bandar','bandar'],['Selalu tuan rumah','kandang']].flatMap(([t,f])=>[h('span',{},t),h('div',{},h('div',{class:'lp-fill',style:`width:${r[f]}%;background:${f==='model'?'var(--lp1)':'var(--cds-chart-muted)'}`})),h('span',{},nf(r[f],1)+'%')]));});
-dash.draw('perliga',el=>{const D=rows('uji',el);if(D)el.replaceChildren(...D.filter(r=>r.lingkup==='semua').map(r=>tr(r.id,r.liga,[nf(r.model,1)],[nf(r.bandar,1)],[nf(r.kandang,1)],[nf(r.laga)])));});
+for(const k of['semua','ini'])dash.draw(k,el=>{const D=rows('uji',el);if(!D)return;const r=D.find(x=>x.id===key()+'-'+k);if(!r){el.replaceChildren();return;}el.replaceChildren(...[['Website','gabung'],['Model sendiri','model'],['Favorit bandar','bandar'],['Selalu tuan rumah','kandang']].flatMap(([t,f])=>[h('span',{},t),h('div',{},h('div',{class:'lp-fill',style:`width:${r[f]}%;background:${f==='gabung'?'var(--lp1)':'var(--cds-chart-muted)'}`})),h('span',{},nf(r[f],1)+'%')]));});
+dash.draw('perliga',el=>{const D=rows('uji',el);if(D)el.replaceChildren(...D.filter(r=>r.lingkup==='semua').map(r=>tr(r.id,r.liga,[nf(r.gabung,1)],[nf(r.model,1)],[nf(r.bandar,1)],[nf(r.kandang,1)],[nf(r.laga)])));});
 dash.draw('riw',el=>{const D=rows('riwayat',el);if(D)el.replaceChildren(...D.filter(inL).slice(0,st.all?200:20).map(r=>tr(r.no,r.tgl,r.liga,r.tuan,r.skor,r.tamu,r.tebakan,[nf(r.peluang)],h('span',{class:r.hasil==='Tepat'?'M':'K'},r.hasil))));});
 if(location.hash.length>1)go(location.hash.slice(1),false);
 </script>

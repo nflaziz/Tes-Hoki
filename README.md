@@ -20,8 +20,14 @@ Kalau data tidak lengkap atau hasilnya janggal, proses berhenti dan website lama
 - `pembaruan/nama_tim.py`: padanan nama tim antar sumber data.
 - `.github/workflows/perbarui.yml`: jadwal.
 
+## Cara kerja model
+
+Model sendiri terdiri dari Dixon-Coles dari gol, Dixon-Coles dari campuran gol, xG, dan tembakan, serta Elo.
+
+Peluang utama berasal dari odds bandar yang dikoreksi, ditambah model sendiri dengan bobot yang dihitung ulang tiap pembaruan. Saat dipasang, bobot model adalah nol karena tidak menambah ketepatan. Laga yang belum punya odds memakai model sendiri saja. Kelelahan dan susunan pemain sudah diuji, tetapi tidak memperbaiki prediksi.
+
 ## Sumber data
 
-Football-Data.co.uk (hasil, tembakan, odds), ESPN (jadwal), dan Fantasy Premier League (pemain dan jadwal Liga Inggris).
+Football-Data.co.uk (hasil, tembakan, odds, xG musim ini), ESPN (jadwal dan odds terbaru), Understat lewat xGTables (xG 2017-18 sampai 2025-26), dan Fantasy Premier League (pemain dan jadwal Liga Inggris).
 
-Prediksi ini bahan analisis. Dalam pengujian, model belum mengalahkan favorit bandar.
+Prediksi ini bahan analisis. Dalam pengujian, ketepatannya setara dengan favorit bandar, bukan lebih baik.
