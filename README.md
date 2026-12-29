@@ -6,7 +6,7 @@ Website: https://nflaziz.github.io/Tes-Hoki/
 
 ## Pembaruan
 
-Website diperbarui otomatis setiap hari sekitar pukul 17.07 WIB. Untuk memperbarui kapan saja, buka **Actions > Perbarui prediksi > Run workflow**.
+Website diperbarui otomatis setiap hari sekitar pukul 17.07, 20.07, 23.07, dan 01.07 WIB. Untuk memperbarui kapan saja, buka **Actions > Perbarui prediksi > Run workflow**.
 
 Tombol **Perbarui data** di website menjalankan proses yang sama. Tombol ini memakai kunci GitHub milik pemilik (hanya repo ini, izin Actions: Read and write) yang disimpan di browser. Jangan pernah menaruh kunci di dalam repo.
 

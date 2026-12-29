@@ -2,8 +2,8 @@ name: Perbarui prediksi
 
 on:
   schedule:
-    # Setiap hari pukul 17.07 WIB (10.07 UTC), sebelum sebagian besar laga Eropa
-    - cron: '7 10 * * *'
+    # Setiap hari pukul 17.07, 20.07, 23.07, dan 01.07 WIB, supaya odds dekat dengan jam laga Eropa
+    - cron: '7 10,13,16,18 * * *'
   workflow_dispatch:
 
 permissions:

@@ -188,6 +188,7 @@ body{margin:0;padding:20px 16px 40px;background:var(--color-bg)}
 <p><b class="M">Dipakai</b> <b>Odds over/under.</b> Dipakai untuk perkiraan gol. Tebakan over/under tepat 78% di garis 1,5, 59% di garis 2,5, dan 68% di garis 3,5. Garis 1,5 dan 3,5 terlihat tinggi karena sebagian besar laga memang berakhir di antara keduanya. Kedua tim mencetak gol tepat 56% dan skor persis 13%.</p>
 <p><b class="M">Dipakai</b> <b>xG.</b> Membuat model sendiri lebih akurat, terutama di Bundesliga, Ligue 1, dan La Liga.</p>
 <p><b class="M">Dipakai</b> <b>Gabungan beberapa model.</b> Dipakai di model sendiri. Tambahannya kecil di atas xG.</p>
+<p><b class="S">Tidak dipakai</b> <b>Teknik dari proyek GitHub lain.</b> Metode Shin, pi-rating, pohon keputusan (LightGBM), dan pergerakan odds tidak mengalahkan cara yang sekarang.</p>
 <p><b class="S">Tidak dipakai</b> <b>Odds handicap.</b> Tidak menambah ketepatan di atas odds menang, seri, dan kalah.</p>
 <p><b class="S">Tidak dipakai</b> <b>Kelelahan.</b> Jarak istirahat dan laga Eropa tidak memperbaiki prediksi.</p>
 <p><b class="S">Tidak dipakai</b> <b>Susunan pemain.</b> Tidak terbukti membantu di lima liga, bahkan dengan susunan resmi.</p>
@@ -217,7 +218,7 @@ body{margin:0;padding:20px 16px 40px;background:var(--color-bg)}
 <div class="ak"><button type="button" class="ut" id="pb-simpan">Simpan dan perbarui</button><button type="button" id="pb-tutup">Tutup</button></div>
 <p class="kc" style="margin:14px 0 0">Kunci hanya disimpan di browser ini dan hanya dikirim ke GitHub. Jangan aktifkan di perangkat orang lain.<br>Tidak mau memakai kunci? <a href="https://github.com/nflaziz/Tes-Hoki/actions/workflows/perbarui.yml" target="_blank" rel="noopener" style="color:inherit">Buka GitHub</a>, lalu tekan <b>Run workflow</b>.</p>
 </dialog>
-<footer class="kaki">Sumber: Football-Data.co.uk (hasil, odds lama, xG musim ini), ESPN (jadwal dan odds terbaru), Understat lewat xGTables (xG sampai 2025-26), Fantasy Premier League (pemain). Diperbarui {{WAKTU}} WIB, otomatis setiap hari sekitar pukul 17.07 WIB. <button type="button" id="pb-hapus" hidden style="all:unset;cursor:pointer;text-decoration:underline">Hapus kunci dari perangkat ini</button></footer>
+<footer class="kaki">Sumber: Football-Data.co.uk (hasil, odds lama, xG musim ini), ESPN (jadwal dan odds terbaru), Understat lewat xGTables (xG sampai 2025-26), Fantasy Premier League (pemain). Diperbarui {{WAKTU}} WIB, otomatis setiap hari sekitar pukul 17.07, 20.07, 23.07, dan 01.07 WIB. <button type="button" id="pb-hapus" hidden style="all:unset;cursor:pointer;text-decoration:underline">Hapus kunci dari perangkat ini</button></footer>
 <script>const DATA=/*DATA*/;
 const gambar={};window.dash={colors:['var(--c1)','var(--c2)'],data:id=>({status:'ok',data:DATA[id]}),setLink:t=>history.replaceState(null,'','#'+t),
 draw(n,f){if(f)gambar[n]=f;document.querySelectorAll('[data-draw="'+n+'"]').forEach(e=>gambar[n](e));}};</script>
