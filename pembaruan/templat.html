@@ -54,7 +54,13 @@ body{margin:0;padding:20px 16px 40px;background:var(--color-bg)}
 .lp-pil>div>*{padding:7px 0}
 .lp-pil .pp{font-family:var(--font-anthropic-serif);font-size:var(--cds-font-size-heading);font-variant-numeric:tabular-nums}
 .lp-pil .tg{text-align:right}
-.lp-gol{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;font-variant-numeric:tabular-nums}
+.lp-ou{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.lp-ou th{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);font-weight:400;text-align:right;padding:2px 0}
+.lp-ou td{text-align:right;padding:2px 0}
+.lp-ou th:first-child{text-align:left}
+.lp-ou .kt{font-weight:var(--cds-font-weight-medium)}
+.lp-ou .lm{color:var(--color-fg-muted)}
+.lp-gol{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;font-variant-numeric:tabular-nums}
 .lp-gol>div{display:flex;flex-direction:column;justify-content:space-between}
 .lp-gol b{display:block;font-weight:var(--cds-font-weight-medium)}
 .lp-src{display:grid;grid-template-columns:1fr auto;gap:2px 10px;font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);font-variant-numeric:tabular-nums}
@@ -98,6 +104,11 @@ body{margin:0;padding:20px 16px 40px;background:var(--color-bg)}
 <h2>Pilihan terkuat 7 hari ke depan</h2>
 <p class="cap">Laga dengan peluang menang 60% ke atas. Sejak 2024-25, tebakan 60–69% tepat <span data-draw="t60">—</span>% dan 70% ke atas tepat <span data-draw="t70">—</span>%.</p>
 <div class="lp-pil" data-draw="terkuat" data-source="laga"></div>
+</div>
+<div class="lp-panel" id="ou">
+<h2>Over/under 2,5 terkuat 7 hari ke depan</h2>
+<p class="cap">Over berarti 3 gol atau lebih, under berarti 2 gol atau kurang. Dalam uji sejak 2024-25, tebakan 60–69% tepat 64% dan 70% ke atas tepat 76%.</p>
+<div class="lp-pil" data-draw="ou" data-source="laga"></div>
 </div>
 <div class="lp-row">
 <div class="lp-seg" role="group" aria-label="Putaran"><button data-week="1" aria-pressed="true">Laga terdekat</button><button data-week="2" aria-pressed="false">Laga setelahnya</button></div>
@@ -146,7 +157,7 @@ body{margin:0;padding:20px 16px 40px;background:var(--color-bg)}
 <h2>Catatan prediksi yang benar-benar tayang</h2>
 <p class="cap">Prediksi terakhir sebelum laga dimulai, dicatat sejak 29 Des 2026. Ini berbeda dari hasil uji di bawah, yang dihitung ulang dari data lama.</p>
 <p data-draw="catat1">—</p>
-<div class="lp-scroll"><table class="lp-t" data-source="catatan" data-row-key="id"><thead><tr><th data-field="tgl">Tanggal</th><th data-field="tuan">Tuan rumah</th><th data-field="skor">Skor</th><th data-field="tamu">Tamu</th><th data-field="tebakan">Tebakan</th><th class="n" data-field="peluang">Peluang (%)</th><th data-field="hasil">Hasil</th></tr></thead><tbody data-draw="catat2"></tbody></table></div>
+<div class="lp-scroll"><table class="lp-t" data-source="catatan" data-row-key="id"><thead><tr><th data-field="tgl">Tanggal</th><th data-field="tuan">Tuan rumah</th><th data-field="skor">Skor</th><th data-field="tamu">Tamu</th><th data-field="tebakan">Tebakan</th><th class="n" data-field="peluang">Peluang (%)</th><th data-field="hasil">Hasil</th><th data-field="oul">Over/under 2,5</th></tr></thead><tbody data-draw="catat2"></tbody></table></div>
 </div>
 <div class="lp-two">
 <div class="lp-panel" id="ketepatan" data-embeddable>
@@ -174,7 +185,7 @@ body{margin:0;padding:20px 16px 40px;background:var(--color-bg)}
 <div class="lp-ide">
 <p><b class="M">Dipakai</b> <b>Odds bandar.</b> Perbaikan terbesar. Setelah odds masuk, model sendiri tidak menambah ketepatan, jadi bobotnya sekarang {{BOBOT}}. Bobot ini dihitung ulang tiap pembaruan.</p>
 <p><b class="M">Dipakai</b> <b>Odds yang lebih segar.</b> Odds tepat sebelum laga lebih akurat daripada odds beberapa hari sebelumnya: 54,3% dibanding 53,9%.</p>
-<p><b class="M">Dipakai</b> <b>Odds over/under.</b> Dipakai untuk perkiraan gol. Tebakan lebih atau kurang dari 2,5 gol tepat 59%, kedua tim mencetak gol 56%, dan skor persis 13%.</p>
+<p><b class="M">Dipakai</b> <b>Odds over/under.</b> Dipakai untuk perkiraan gol. Tebakan over/under tepat 78% di garis 1,5, 59% di garis 2,5, dan 68% di garis 3,5. Garis 1,5 dan 3,5 terlihat tinggi karena sebagian besar laga memang berakhir di antara keduanya. Kedua tim mencetak gol tepat 56% dan skor persis 13%.</p>
 <p><b class="M">Dipakai</b> <b>xG.</b> Membuat model sendiri lebih akurat, terutama di Bundesliga, Ligue 1, dan La Liga.</p>
 <p><b class="M">Dipakai</b> <b>Gabungan beberapa model.</b> Dipakai di model sendiri. Tambahannya kecil di atas xG.</p>
 <p><b class="S">Tidak dipakai</b> <b>Odds handicap.</b> Tidak menambah ketepatan di atas odds menang, seri, dan kalah.</p>
@@ -217,7 +228,7 @@ const h=(t,a,...k)=>{const e=document.createElement(t);for(const[n,v]of Object.e
 const nf=(v,d)=>v==null?'–':Number(v).toLocaleString('id-ID',{minimumFractionDigits:d||0,maximumFractionDigits:d||0});
 const st={week:1,only:false,team:'',all:false,liga:'',sort:'w',cards:false};
 const inL=r=>!st.liga||r.liga===st.liga,key=()=>st.liga||'Semua liga';
-const setL=v=>{st.liga=v;$('.lp-liga').forEach(s=>{s.value=v;});const e=!v||v==='Liga Inggris';$('.lp-ing').forEach(x=>{x.hidden=!e;});$('.lp-noing').forEach(x=>{x.hidden=e;});['lead','sampai','cards','ncard','terkuat','catat1','catat2','kuat','klas','kal','nsemua','nini','semua','ini','riw'].forEach(n=>dash.draw(n));};
+const setL=v=>{st.liga=v;$('.lp-liga').forEach(s=>{s.value=v;});const e=!v||v==='Liga Inggris';$('.lp-ing').forEach(x=>{x.hidden=!e;});$('.lp-noing').forEach(x=>{x.hidden=e;});['lead','sampai','cards','ncard','terkuat','ou','catat1','catat2','kuat','klas','kal','nsemua','nini','semua','ini','riw'].forEach(n=>dash.draw(n));};
 const rows=(id,el)=>{const g=dash.data(id);if(g.status==='ok')return g.data;el.replaceChildren(g.status==='error'?(el.tagName==='TBODY'?h('tr',{},h('td',{colspan:'9'},'Data gagal dimuat.')):'Data gagal dimuat.'):'');return null;};
 const form=(s)=>h('span',{class:'lp-form'},...String(s).split(' ').map(c=>h('b',{class:c},c)));
 // tab
@@ -237,9 +248,13 @@ dash.draw('terkuat',el=>{const D=rows('laga',el);if(!D)return;const b=Date.now()
  const L=D.filter(r=>inL(r)&&r.o1!=null&&r.unggul!=='Seri'&&r.peluang>=60&&!mulai(r)&&Date.parse(r.kick+':00+07:00')<b).sort((x,y)=>y.peluang-x.peluang).slice(0,10);
  if(!L.length){el.replaceChildren(h('p',{class:'mut',style:'grid-column:1/-1'},'Tidak ada laga yang memenuhi syarat dalam 7 hari ke depan.'));return;}
  el.replaceChildren(...L.map(r=>h('div',{},h('span',{class:'pp','data-source':'laga','data-field':'peluang','data-where':'id='+r.id},r.peluang+'%'),h('span',{},h('b',{},r.unggul),h('span',{class:'cap'},` menang ${r.unggul===r.tuan?'di kandang':'di tandang'} lawan ${r.unggul===r.tuan?r.tamu:r.tuan}`)),h('span',{class:'cap tg'},r.hari,h('br',{}),r.jam))));});
+dash.draw('ou',el=>{const D=rows('laga',el);if(!D)return;const b=Date.now()+7*864e5,k=r=>Math.max(r.over,r.u25);
+ const L=D.filter(r=>inL(r)&&r.over!=null&&k(r)>=60&&!mulai(r)&&Date.parse(r.kick+':00+07:00')<b).sort((x,y)=>k(y)-k(x)).slice(0,10);
+ if(!L.length){el.replaceChildren(h('p',{class:'mut',style:'grid-column:1/-1'},'Tidak ada laga yang memenuhi syarat dalam 7 hari ke depan.'));return;}
+ el.replaceChildren(...L.map(r=>{const o=r.over>=r.u25;return h('div',{},h('span',{class:'pp','data-source':'laga','data-field':o?'over':'u25','data-where':'id='+r.id},k(r)+'%'),h('span',{},h('b',{},o?'Over 2,5':'Under 2,5'),h('span',{class:'cap'},` ${r.tuan} v ${r.tamu}`)),h('span',{class:'cap tg'},r.hari,h('br',{}),r.jam));}));});
 dash.draw('catat1',el=>{const g=dash.data('catatan'),i=dash.data('info');if(g.status!=='ok'||i.status!=='ok'){el.textContent='—';return;}
  const L=g.data.filter(r=>inL(r)&&r.web!=null),n=k=>{const q=L.filter(r=>r[k]!=null);return q.length?`${nf(100*q.filter(r=>r[k]).length/q.length)}% (${q.filter(r=>r[k]).length} dari ${q.length})`:'belum ada';};
- el.textContent=L.length?`Website tepat ${n('web')}, model sendiri ${n('model')}, favorit bandar ${n('bandar')}.${L.length<100?' Jumlahnya masih sedikit, jadi belum bisa disimpulkan.':''}`:`Belum ada laga yang selesai. ${i.data[0].tersimpan} prediksi sudah tersimpan untuk semua liga.`;});
+ el.textContent=L.length?`Website tepat ${n('web')}, model sendiri ${n('model')}, favorit bandar ${n('bandar')}, over/under 2,5 ${n('ouk')}.${L.length<100?' Jumlahnya masih sedikit, jadi belum bisa disimpulkan.':''}`:`Belum ada laga yang selesai. ${i.data[0].tersimpan} prediksi sudah tersimpan untuk semua liga.`;});
 dash.draw('lead',el=>{const g=dash.data('laga');if(g.status!=='ok'){el.replaceChildren('—');return;}
  const w=g.data.filter(r=>r.putaran===1&&inL(r)),top=w.filter(r=>r.unggul!=='Seri').sort((a,b)=>b.peluang-a.peluang)[0],m=w.filter(r=>r.peluang>=50).length;
  if(!top){el.replaceChildren('—');return;}
@@ -259,7 +274,8 @@ dash.draw('cards',el=>{const D=rows('laga',el);if(!D)return;
    h('div',{class:'lp-vs'},side(r.tuan,'p1',r.p1,r.unggul===r.tuan),h('div',{},h('div',{class:'dr'},m('px',r.px),'%'),h('div',{class:'mut'},'Seri')),side(r.tamu,'p2',r.p2,r.unggul===r.tamu)),
    h('div',{class:'lp-bar',role:'img','aria-label':`${r.tuan} ${r.p1}%, seri ${r.px}%, ${r.tamu} ${r.p2}%`},h('div',{style:`width:${r.p1}%;background:var(--lp1)`}),h('div',{style:`width:${r.px}%;background:var(--cds-chart-muted)`}),h('div',{style:`width:${r.p2}%;background:var(--lp2)`})),
    h('div',{class:'lp-cmp'},m('elo1',r.elo1),h('span',{class:'cap'},'Elo'),m('elo2',r.elo2),form(r.form1),h('span',{class:'cap'},'5 laga terakhir'),form(r.form2)),
-   r.skor==null?null:h('div',{class:'lp-gol'},...[['Skor mungkin',m('skor',r.skor),` (${r.ps}%)`],['Di atas 2,5 gol',m('over',r.over),'%'],['Dua tim gol',m('btts',r.btts),'%']].map(([t,a,b])=>h('div',{},h('span',{class:'cap'},t),h('b',{},a,b)))),
+   r.skor==null?null:h('div',{class:'lp-gol'},...[['Skor mungkin',m('skor',r.skor),` (${r.ps}%)`],['Kedua tim cetak gol',m('btts',r.btts),'%']].map(([t,a,b])=>h('div',{},h('span',{class:'cap'},t),h('b',{},a,b)))),
+   r.skor==null?null:h('table',{class:'lp-ou'},h('thead',{},h('tr',{},h('th',{},'Total gol'),...['1,5','2,5','3,5'].map(t=>h('th',{},t)))),h('tbody',{},...[['Over',['over15','over','over35'],['u15','u25','u35']],['Under',['u15','u25','u35'],['over15','over','over35']]].map(([t,a,b])=>h('tr',{},h('th',{},t),...a.map((f,i)=>h('td',{class:r[f]>=r[b[i]]?'kt':'lm'},m(f,r[f]),'%')))))),
    h('div',{class:'lp-src'},...(r.o1==null?[h('span',{},'Belum ada odds, memakai model sendiri'),h('span',{},'')]:[h('span',{},'Odds bandar'),h('span',{},m('o1',r.o1),' / ',m('ox',r.ox),' / ',m('o2',r.o2)),h('span',{},'Model sendiri'),h('span',{},m('m1',r.m1),' / ',m('mx',r.mx),' / ',m('m2',r.m2))])),
    r.beda?h('div',{class:'lp-beda'},'Odds dan model beda favorit'):null,
    r.absen1==null?null:h('div',{class:'lp-abs'},h('p',{class:'cap'},r.absen1+r.absen2?'Pemain inti absen atau diragukan':'Tidak ada pemain inti yang absen atau diragukan'),abs(r.tuan,r.absen1,r.nama1),abs(r.tamu,r.absen2,r.nama2)));}));});
@@ -275,7 +291,7 @@ const byT=D=>D.filter(r=>!st.team||r.tim===st.team);
 dash.draw('absen',el=>{const D=rows('absen',el);if(!D)return;const L=byT(D);el.replaceChildren(...(L.length?L.map(r=>tr(r.pid,r.pemain,r.tim,h('span',{class:r.status==='Diragukan'?'':'K'},r.status),[nf(r.peluang)],r.kembali||'–',[nf(r.starter8)],[nf(r.dampak)])):[h('tr',{},h('td',{colspan:'7'},'Tidak ada pemain yang tercatat.'))]));});
 dash.draw('top',el=>{const D=rows('pemain',el);if(D)el.replaceChildren(...byT(D).slice(0,20).map(r=>tr(r.pid,r.pemain,r.tim,r.posisi,[nf(r.dampak)],[nf(r.menit)],[nf(r.gol)],[nf(r.assist)],[nf(r.xgi,1)])));});
 dash.draw('topnote',el=>{const g=dash.data('pemain');if(g.status!=='ok'){el.textContent='—';return;}const n=byT(g.data).length;el.textContent=`Menampilkan ${Math.min(20,n)} dari ${n} pemain. Pilih tim untuk melihat pemain lain.`;});
-dash.draw('catat2',el=>{const D=rows('catatan',el);if(!D)return;const L=D.filter(inL).slice(0,30);el.replaceChildren(...(L.length?L.map(r=>tr(r.id,r.tgl,r.tuan,r.skor||'–',r.tamu,r.tebakan,[nf(r.peluang)],h('span',{class:r.hasil==='Tepat'?'M':r.hasil==='Meleset'?'K':'S'},r.hasil))):[h('tr',{},h('td',{colspan:'7'},'Laga pertama akan muncul setelah dimulai.'))]));});
+dash.draw('catat2',el=>{const D=rows('catatan',el);if(!D)return;const L=D.filter(inL).slice(0,30);el.replaceChildren(...(L.length?L.map(r=>tr(r.id,r.tgl,r.tuan,r.skor||'–',r.tamu,r.tebakan,[nf(r.peluang)],h('span',{class:r.hasil==='Tepat'?'M':r.hasil==='Meleset'?'K':'S'},r.hasil),h('span',{class:r.ouk==null?'S':r.ouk?'M':'K'},r.oul))):[h('tr',{},h('td',{colspan:'8'},'Laga pertama akan muncul setelah dimulai.'))]));});
 const U=(g,id)=>g.data.find(r=>r.id===id);
 for(const[n,k]of[['nsemua','semua'],['nini','ini']])dash.draw(n,el=>{const g=dash.data('uji'),r=g.status==='ok'&&U(g,key()+'-'+k);el.replaceChildren(r?h('span',{'data-source':'uji','data-field':'laga','data-where':'id='+encodeURIComponent(r.id)},nf(r.laga)):'—');});
 for(const k of['semua','ini'])dash.draw(k,el=>{const D=rows('uji',el);if(!D)return;const r=D.find(x=>x.id===key()+'-'+k);if(!r){el.replaceChildren();return;}el.replaceChildren(...[['Website','gabung'],['Model sendiri','model'],['Favorit bandar','bandar'],['Selalu tuan rumah','kandang']].flatMap(([t,f])=>[h('span',{},t),h('div',{},h('div',{class:'lp-fill',style:`width:${r[f]}%;background:${f==='gabung'?'var(--lp1)':'var(--cds-chart-muted)'}`})),h('span',{},nf(r[f],1)+'%')]));});

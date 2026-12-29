@@ -437,7 +437,9 @@ def main():
                              jam=k.strftime('%H.%M'), tuan=nama[0], tamu=nama[2], p1=v[0], px=v[1], p2=v[2],
                              m1=vm[0], mx=vm[1], m2=vm[2], o1=vo[0] if vo else None, ox=vo[1] if vo else None, o2=vo[2] if vo else None,
                              skor=gol['skor'] if gol else None, ps=gol['ps'] if gol else None,
-                             over=gol['over'] if gol else None, btts=gol['btts'] if gol else None,
+                             over=gol['over'] if gol else None, over15=gol['over15'] if gol else None, over35=gol['over35'] if gol else None,
+                             u15=100 - gol['over15'] if gol else None, u25=100 - gol['over'] if gol else None, u35=100 - gol['over35'] if gol else None,
+                             btts=gol['btts'] if gol else None,
                              beda=bool(vo) and int(np.argmax(vm)) != int(np.argmax(vo)),
                              unggul=nama[j], peluang=v[j],
                              yakin='Kuat' if v[j] >= 60 else 'Sedang' if v[j] >= 50 else 'Tipis', elo1=round(R[h]), elo2=round(R[a]),
@@ -487,7 +489,11 @@ def main():
         j, hs = int(np.argmax(x['web'])), x.get('hasil')
         y = None if not hs else 0 if hs[0] > hs[1] else 1 if hs[0] == hs[1] else 2
         benar = lambda P: None if y is None or P is None else int(np.argmax(P)) == y
-        buku.append(dict(id=c, liga=x['liga'], urut=x['kick'], tgl=tgl(t), tuan=x['tuan'], tamu=x['tamu'], tebakan=[x['tuan'], 'Seri', x['tamu']][j],
+        g = x.get('gol')
+        ou = None if not g else 'Over' if g['over'] >= 50 else 'Under'
+        ouk = None if not g or not hs else (sum(hs) > 2.5) == (ou == 'Over')
+        buku.append(dict(id=c, ou=ou, oup=max(g['over'], 100 - g['over']) if g else None, ouk=ouk,
+                         oul='–' if not ou else ou if ouk is None else f'{ou}, ' + ('tepat' if ouk else 'meleset'), liga=x['liga'], urut=x['kick'], tgl=tgl(t), tuan=x['tuan'], tamu=x['tamu'], tebakan=[x['tuan'], 'Seri', x['tamu']][j],
                          peluang=x['web'][j], skor=f'{hs[0]}-{hs[1]}' if hs else None, web=benar(x['web']), model=benar(x['model']), bandar=benar(x['odds']),
                          hasil='Menunggu' if y is None else 'Tepat' if benar(x['web']) else 'Meleset'))
     buku.sort(key=lambda r: r['urut'], reverse=True)
