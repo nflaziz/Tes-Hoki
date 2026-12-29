@@ -436,7 +436,7 @@ def main():
             laga.append(dict(id=f'{l}-{nu}', liga=nm, putaran=g, kick=k.strftime('%Y-%m-%dT%H:%M'), hari=f'{HARI[k.weekday()]}, {tgl(k)}',
                              jam=k.strftime('%H.%M'), tuan=nama[0], tamu=nama[2], p1=v[0], px=v[1], p2=v[2],
                              m1=vm[0], mx=vm[1], m2=vm[2], o1=vo[0] if vo else None, ox=vo[1] if vo else None, o2=vo[2] if vo else None,
-                             skor=gol['skor'] if gol else None, ps=gol['ps'] if gol else None,
+                             lm=gol['lm'] if gol else None, skor=gol['skor'] if gol else None, ps=gol['ps'] if gol else None,
                              over=gol['over'] if gol else None, over15=gol['over15'] if gol else None, over35=gol['over35'] if gol else None,
                              u15=100 - gol['over15'] if gol else None, u25=100 - gol['over'] if gol else None, u35=100 - gol['over35'] if gol else None,
                              btts=gol['btts'] if gol else None,

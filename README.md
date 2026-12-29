@@ -16,6 +16,7 @@ Kalau data tidak lengkap atau hasilnya janggal, proses berhenti dan website lama
 
 - `index.html`: website, ditulis ulang di tiap pembaruan. Jangan diedit langsung.
 - `pembaruan/templat.html`: tampilan website. Ubah di sini.
+- `aset/`: huruf Sofia Sans (SIL OFL). AutoAnimate (MIT) disimpan langsung di dalam templat, jadi website tidak memuat kode dari server lain.
 - `pembaruan/perbarui.py`: mengambil data, melatih model, dan menulis website.
 - `pembaruan/catatan.json`: prediksi terakhir sebelum tiap laga dimulai, beserta hasilnya. Jangan diedit.
 - `pembaruan/skor.py`: perkiraan skor dari odds over/under.
