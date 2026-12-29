@@ -6,8 +6,8 @@
 @font-face{font-family:Sofia;src:url(aset/sofia-latin.woff2) format("woff2");font-weight:1 1000;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+2000-206F,U+20AC,U+2122,U+2212}
 @font-face{font-family:Sempit;src:url(aset/sofia-sempit-latin-ext.woff2) format("woff2");font-weight:1 1000;font-display:swap;unicode-range:U+0100-02BA,U+1E00-1EFF}
 @font-face{font-family:Sempit;src:url(aset/sofia-sempit-latin.woff2) format("woff2");font-weight:1 1000;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+2000-206F,U+20AC,U+2122,U+2212}
-:root{color-scheme:light dark;--dasar:#f4f8f5;--tinta:#13261c;--redup:#56695e;--garis:#d3dfd7;--rumput:#1c7a4c;--rumput2:#208556;--kapur:#fff;--tuan:#1d4ed8;--diTuan:#fff;--tamu:#ffc72c;--diTamu:#13261c;--baik:#17693f;--buruk:#b3261e;--awas:#8a5a00}
-@media(prefers-color-scheme:dark){:root{--dasar:#0f1d16;--tinta:#e9f2ec;--redup:#9db3a6;--garis:#28402f;--rumput:#19663f;--rumput2:#1c7047;--tuan:#4a78f5;--baik:#79d3a0;--buruk:#ff9a90;--awas:#f0c25a}}
+:root{color-scheme:light dark;--dasar:#f4f8f5;--tinta:#13261c;--redup:#56695e;--garis:#d3dfd7;--rumput:#1c7a4c;--rumput2:#208556;--kapur:#fff;--tuan:#1d4ed8;--diTuan:#fff;--tamu:#ffc72c;--diTamu:#13261c;--baik:#17693f;--buruk:#b3261e;--awas:#8a5a00;--tepi:rgba(19,38,28,.28)}
+@media(prefers-color-scheme:dark){:root{--dasar:#0f1d16;--tinta:#e9f2ec;--redup:#9db3a6;--garis:#28402f;--rumput:#19663f;--rumput2:#1c7047;--tuan:#4a78f5;--baik:#79d3a0;--buruk:#ff9a90;--awas:#f0c25a;--tepi:rgba(233,242,236,.34)}}
 *{box-sizing:border-box}
 body{margin:0;background:var(--dasar);color:var(--tinta);font:400 16px/1.45 Sofia,system-ui,sans-serif;padding-bottom:calc(76px + env(safe-area-inset-bottom));-webkit-text-size-adjust:100%}
 [hidden]{display:none!important}
@@ -31,12 +31,11 @@ h2{font:750 25px/1.1 Sempit,sans-serif;margin-bottom:6px}
 /* lapangan */
 .lap{position:relative;overflow:hidden;background:repeating-linear-gradient(90deg,var(--rumput) 0 10%,var(--rumput2) 10% 20%)}
 .lap .wt,.lap .wa{position:absolute;top:0;bottom:0;width:var(--l)}
-.lap .wt{left:0;background:var(--tuan)}
-.lap .wa{right:0;background:var(--tamu)}
-.lap .wo{position:absolute;inset:0 auto 0 0;width:var(--l);background:var(--kapur)}
+.lap .wt{left:0;background:var(--tuan);border-right:2px solid var(--kapur)}
+.lap .wa{right:0;background:var(--tamu);border-left:2px solid var(--kapur)}
+.lap .wo{position:absolute;inset:0 auto 0 0;width:var(--l);background:var(--kapur);border-right:2px solid #13261c}
 .lap svg{position:absolute;inset:0;width:100%;height:100%;stroke:var(--kapur);fill:none;opacity:.38}
 .lap.gol svg{stroke:#8fb7a2;opacity:.9}
-.tgh{position:absolute;left:50%;top:0;bottom:0;width:1.5px;margin-left:-.75px;background:var(--kapur);opacity:.75}
 .hero{background:var(--rumput)}
 .hatas{background:var(--dasar);padding-bottom:12px}
 .pilah{display:flex;gap:20px;align-items:baseline}
@@ -62,6 +61,13 @@ h2{font:750 25px/1.1 Sempit,sans-serif;margin-bottom:6px}
 .kosong{padding:28px 16px;color:#fff}
 @media(min-width:760px){.slide .lap{height:400px}.slide .bsr{font-size:160px}}
 @media(prefers-reduced-motion:no-preference){.slide.masuk .wt{animation:dk .7s cubic-bezier(.2,.8,.2,1)}.slide.masuk .wa{animation:dk .7s cubic-bezier(.2,.8,.2,1)}.slide.masuk .wo{animation:dk .7s cubic-bezier(.2,.8,.2,1)}@keyframes dk{from{width:0}}.geser{scroll-behavior:smooth}}
+/* bingkai tipis di sekeliling warna */
+.brs .lap,.ou .lap{box-shadow:0 0 0 1px var(--tepi)}
+.brs .lap .wt{border-right-width:1.5px}.brs .lap .wa{border-left-width:1.5px}
+.slide .lap{border-block:2px solid var(--kapur)}
+.kun i:not(.b),.bt .is,.jl i:not(.b){box-shadow:inset 0 0 0 1px var(--tepi)}
+.peta td{box-shadow:inset 0 0 0 1px var(--tepi)}
+.sebar .tk{stroke:var(--dasar);stroke-width:1.5}
 /* saringan */
 .saring{display:grid;gap:10px;padding:26px 0 6px}
 .cari{width:100%;min-height:46px;border:1.5px solid var(--garis);border-radius:6px;background:transparent;padding:0 14px;font-size:16px}
@@ -101,7 +107,7 @@ h2{font:750 25px/1.1 Sempit,sans-serif;margin-bottom:6px}
 .peta td{height:36px;text-align:center;font-size:14px;position:relative;border-radius:3px;overflow:hidden}
 .peta td i{position:absolute;inset:0}
 .peta td span{position:relative}
-.peta td.top{box-shadow:0 0 0 2.5px var(--tinta)}
+.peta td.top{box-shadow:0 0 0 2.5px var(--tinta)!important}
 .awas{color:var(--awas);font-weight:600}
 .lagi{margin:16px 0 0}
 .cat{margin-top:28px;max-width:66ch;font-size:14px;color:var(--redup)}
@@ -232,8 +238,7 @@ const polos=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 const form=s=>h('span',{class:'fm'},String(s).split(' ').map(c=>h('b',{class:c},c)));
 // garis lapangan
 const garis=()=>g('svg',{viewBox:'0 0 210 120',preserveAspectRatio:'none','aria-hidden':'true'},...[['path',{d:'M105 0V120M0 28H32V92H0M210 28H178V92H210M0 45H11V75H0M210 45H199V75H210'}],['ellipse',{cx:105,cy:60,rx:17,ry:19}]].map(([t,a])=>g(t,{...a,'stroke-width':1.6,'vector-effect':'non-scaling-stroke'})));
-const tengah=()=>h('span',{class:'tgh'});
-const lap=(a,b,kecil)=>h('span',{class:'lap',style:'display:block'},h('span',{class:'wt',style:`--l:${a}%`}),h('span',{class:'wa',style:`--l:${b}%`}),kecil?tengah():garis());
+const lap=(a,b,kecil)=>h('span',{class:'lap',style:'display:block'},h('span',{class:'wt',style:`--l:${a}%`}),h('span',{class:'wa',style:`--l:${b}%`}),kecil?null:garis());
 
 // hero
 const dekat=r=>!mulai(r)&&wkt(r)<Date.now()+7*864e5;
