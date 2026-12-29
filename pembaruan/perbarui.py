@@ -15,11 +15,13 @@ from scipy.optimize import minimize
 from sklearn.linear_model import LogisticRegression
 from model import fit_dc, dc_prob, walk_dc, elo, roster, res, ll
 from nama_tim import M, SHOW, FPL, XG
+from skor import ringkas
 
 DIR = Path(__file__).resolve().parent
 CACHE = DIR / 'cache'
 KELUARAN = DIR.parent / 'index.html'
 RINGKAS = DIR / 'ringkasan.json'
+CATATAN = DIR / 'catatan.json'
 
 # Setelan dipilih dari musim 2021-24 di tujuh liga, lalu diuji di musim 2024-25 ke atas.
 GOL = (.002, 3)                  # peluruhan waktu, ridge
@@ -199,12 +201,26 @@ def cocokkan(nama, tim):
     return p[m[0]] if m else None
 
 
+def des(v):
+    """Odds Amerika -> desimal."""
+    v = str(v).upper().replace('+', '')
+    v = 100. if v in ('EVEN', 'EV') else float(v)
+    return 1 + (v / 100 if v > 0 else 100 / -v)
+
+
+def baca_total(q):
+    """(garis, peluang over) dari odds over/under, hanya untuk garis setengah seperti 2,5."""
+    try:
+        z = [q['total'][k].get('close') or q['total'][k]['open'] for k in ('over', 'under')]
+        garis = float(str(z[0]['line']).lstrip('oO'))
+        a, b = 1 / des(z[0]['odds']), 1 / des(z[1]['odds'])
+    except (KeyError, TypeError, ValueError, ZeroDivisionError, AttributeError):
+        return None
+    return (garis, a / (a + b)) if garis % 1 == .5 and 1 < a + b < 1.25 else None
+
+
 def baca_odds(c):
-    """Odds menang-seri-kalah dari ESPN (format Amerika) -> desimal, atau None kalau tidak wajar."""
-    def des(v):
-        v = str(v).upper().replace('+', '')
-        v = 100. if v in ('EVEN', 'EV') else float(v)
-        return 1 + (v / 100 if v > 0 else 100 / -v)
+    """Odds menang-seri-kalah dan over/under dari ESPN, atau None kalau tidak wajar."""
     for q in c.get('odds') or []:
         try:
             m = q['moneyline']
@@ -214,7 +230,7 @@ def baca_odds(c):
         except (KeyError, TypeError, ValueError, ZeroDivisionError, AttributeError):
             continue
         if min(o) > 1 and 1 < sum(1 / v for v in o) < 1.25:
-            return o
+            return o, baca_total(q)
     return None
 
 
@@ -357,6 +373,8 @@ def main():
     model_gabung = Gabungan(Pasar[t], PM[t], Y[t])
     print(f'Bobot odds {model_gabung.q[0]:.3f}, bobot model {model_gabung.q[1]:.3f}', flush=True)
 
+    catat = json.loads(CATATAN.read_text(encoding='utf-8')) if CATATAN.exists() else {}
+
     # Langkah 3: kekuatan tim, klasemen, dan laga berikutnya
     for l, (nm, es) in LIGA.items():
         d, e, y, R, cur = (B[l][k] for k in ('d', 'e', 'y', 'R', 'cur'))
@@ -401,23 +419,39 @@ def main():
             f = np.c_[fitur(np.array([dc_prob(ig, pg, h, a)])), fitur(np.array([dc_prob(ix, p, h, a)])), (R[h] - R[a] + 30) / 200]
             pm = model_sendiri(f, [l])
             vm = persen(pm[0])
-            v, vo = vm, None
+            v, vo, gol = vm, None, None
             if (h, a) in odds:
-                po = dari_odds([odds[h, a]])
+                o3, total = odds[h, a]
+                po = dari_odds([o3])
                 vo, no = persen(po[0]), no + 1
-                v = persen(model_gabung(po, pm)[0])
+                pg_ = model_gabung(po, pm)[0]
+                v = persen(pg_)
+                gol = ringkas(pg_, total[1], total[0]) if total else None
             j = int(np.argmax(v))
             nama = [tampil(h), 'Seri', tampil(a)]
+            # Tertimpa selama laga belum mulai, lalu membeku di prediksi terakhir sebelum kick-off.
+            catat[f'{l}|{kini}|{h}|{a}'] = dict(liga=nm, kick=k.strftime('%Y-%m-%dT%H:%M'), pada=(now + WIB).strftime('%Y-%m-%dT%H:%M'),
+                                                tuan=nama[0], tamu=nama[2], web=v, model=vm, odds=vo, gol=gol)
             x = (inti(h, k.date()), inti(a, k.date())) if l == 'E0' else None
             laga.append(dict(id=f'{l}-{nu}', liga=nm, putaran=g, kick=k.strftime('%Y-%m-%dT%H:%M'), hari=f'{HARI[k.weekday()]}, {tgl(k)}',
                              jam=k.strftime('%H.%M'), tuan=nama[0], tamu=nama[2], p1=v[0], px=v[1], p2=v[2],
                              m1=vm[0], mx=vm[1], m2=vm[2], o1=vo[0] if vo else None, ox=vo[1] if vo else None, o2=vo[2] if vo else None,
+                             skor=gol['skor'] if gol else None, ps=gol['ps'] if gol else None,
+                             over=gol['over'] if gol else None, btts=gol['btts'] if gol else None,
                              beda=bool(vo) and int(np.argmax(vm)) != int(np.argmax(vo)),
                              unggul=nama[j], peluang=v[j],
                              yakin='Kuat' if v[j] >= 60 else 'Sedang' if v[j] >= 50 else 'Tipis', elo1=round(R[h]), elo2=round(R[a]),
                              form1=form[h], form2=form[a], absen1=len(x[0]) if x else None, absen2=len(x[1]) if x else None,
                              nama1=', '.join(x[0]) if x else '', nama2=', '.join(x[1]) if x else ''))
         print(f'{nm}: {nu} laga diprediksi, {no} dengan odds', flush=True)
+
+        # isi hasil di catatan prediksi
+        for c, x in catat.items():
+            q = c.split('|')
+            if q[0] == l and 'hasil' not in x:
+                m = d[(d.season == q[1]) & (d.home == q[2]) & (d.away == q[3])]
+                if len(m) and x['kick'] < (now + WIB).strftime('%Y-%m-%dT%H:%M'):
+                    x['hasil'] = [int(m.hg.iloc[0]), int(m.ag.iloc[0])]
 
         z = (Lg == l) & np.isin(Ms, uji_m)
         q = z & ada                      # hanya laga yang punya odds, supaya perbandingannya adil
@@ -445,7 +479,21 @@ def main():
         raise SystemExit('Ada peluang yang tidak berjumlah 100%')
     laga.sort(key=lambda r: (r['kick'], r['liga']))
     riw.sort(key=lambda r: r['urut'], reverse=True)
-    DATA = dict(laga=laga, tim=tim, riwayat=riw, uji=uji, keyakinan=kal, absen=absen, pemain=pemain)
+    buku = []
+    for c, x in catat.items():
+        if x['kick'] > (now + WIB).strftime('%Y-%m-%dT%H:%M'):
+            continue
+        t = dt.datetime.fromisoformat(x['kick'])
+        j, hs = int(np.argmax(x['web'])), x.get('hasil')
+        y = None if not hs else 0 if hs[0] > hs[1] else 1 if hs[0] == hs[1] else 2
+        benar = lambda P: None if y is None or P is None else int(np.argmax(P)) == y
+        buku.append(dict(id=c, liga=x['liga'], urut=x['kick'], tgl=tgl(t), tuan=x['tuan'], tamu=x['tamu'], tebakan=[x['tuan'], 'Seri', x['tamu']][j],
+                         peluang=x['web'][j], skor=f'{hs[0]}-{hs[1]}' if hs else None, web=benar(x['web']), model=benar(x['model']), bandar=benar(x['odds']),
+                         hasil='Menunggu' if y is None else 'Tepat' if benar(x['web']) else 'Meleset'))
+    buku.sort(key=lambda r: r['urut'], reverse=True)
+    if catat and not sum(1 for x in catat.values() if x['kick'] > (now + WIB).strftime('%Y-%m-%dT%H:%M')) == len(laga):
+        print('::warning::Ada prediksi tersimpan yang jadwalnya berubah')
+    DATA = dict(catatan=buku, info=[dict(tersimpan=len(catat), mulai='29 Des 2026')], laga=laga, tim=tim, riwayat=riw, uji=uji, keyakinan=kal, absen=absen, pemain=pemain)
     w = now + WIB
     html = (DIR / 'templat.html').read_text(encoding='utf-8')
     for a, b in (('{{BOBOT}}', f'{100 * model_gabung.bobot_model:.0f}%'), ('{{TANGGAL}}', f'{tgl(w)} {w.year}'), ('{{WAKTU}}', f'{tgl(w)} {w.year} pukul {w:%H.%M}'),
@@ -453,8 +501,10 @@ def main():
         assert a in html, a
         html = html.replace(a, b)
     KELUARAN.write_text(html, encoding='utf-8')
+    CATATAN.write_text(json.dumps(catat, ensure_ascii=False, indent=0) + '\n', encoding='utf-8')
     RINGKAS.write_text(json.dumps(dict(musim=kini, laga=jumlah), ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
     print('Ketepatan:', uji[0])
+    print(f'Catatan: {len(catat)} tersimpan, {sum("hasil" in x for x in catat.values())} sudah ada hasil')
     print(f'Selesai: {len(laga)} prediksi, {len(riw)} riwayat, {len(absen)} pemain absen')
 
 

@@ -6,7 +6,7 @@ Website: https://nflaziz.github.io/Tes-Hoki/
 
 ## Pembaruan
 
-Website diperbarui otomatis setiap Selasa dan Jumat sekitar pukul 12.07 WIB. Untuk memperbarui kapan saja, buka **Actions > Perbarui prediksi > Run workflow**.
+Website diperbarui otomatis setiap hari sekitar pukul 17.07 WIB. Untuk memperbarui kapan saja, buka **Actions > Perbarui prediksi > Run workflow**.
 
 Tombol **Perbarui data** di website menjalankan proses yang sama. Tombol ini memakai kunci GitHub milik pemilik (hanya repo ini, izin Actions: Read and write) yang disimpan di browser. Jangan pernah menaruh kunci di dalam repo.
 
@@ -17,6 +17,8 @@ Kalau data tidak lengkap atau hasilnya janggal, proses berhenti dan website lama
 - `index.html`: website, ditulis ulang di tiap pembaruan. Jangan diedit langsung.
 - `pembaruan/templat.html`: tampilan website. Ubah di sini.
 - `pembaruan/perbarui.py`: mengambil data, melatih model, dan menulis website.
+- `pembaruan/catatan.json`: prediksi terakhir sebelum tiap laga dimulai, beserta hasilnya. Jangan diedit.
+- `pembaruan/skor.py`: perkiraan skor dari odds over/under.
 - `pembaruan/nama_tim.py`: padanan nama tim antar sumber data.
 - `.github/workflows/perbarui.yml`: jadwal.
 

@@ -2,8 +2,8 @@ name: Perbarui prediksi
 
 on:
   schedule:
-    # Selasa dan Jumat pukul 12.07 WIB (05.07 UTC)
-    - cron: '7 5 * * 2,5'
+    # Setiap hari pukul 17.07 WIB (10.07 UTC), sebelum sebagian besar laga Eropa
+    - cron: '7 10 * * *'
   workflow_dispatch:
 
 permissions:
@@ -42,7 +42,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          git add index.html pembaruan/ringkasan.json
+          git add index.html pembaruan/ringkasan.json pembaruan/catatan.json
           if git diff --cached --quiet; then
             echo "Tidak ada perubahan."
             exit 0
