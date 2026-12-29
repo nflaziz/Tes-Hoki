@@ -1,0 +1,55 @@
+name: Perbarui prediksi
+
+on:
+  schedule:
+    # Selasa dan Jumat pukul 12.07 WIB (05.07 UTC)
+    - cron: '7 5 * * 2,5'
+  workflow_dispatch:
+
+permissions:
+  contents: write   # menyimpan index.html yang baru
+  pages: write      # menerbitkan ulang website
+
+concurrency:
+  group: perbarui-prediksi
+  cancel-in-progress: false
+
+jobs:
+  perbarui:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.13'
+
+      - name: Pasang pustaka
+        run: pip install -r pembaruan/requirements.txt
+
+      - name: Simpan data musim lama
+        uses: actions/cache@v6
+        with:
+          path: pembaruan/cache
+          key: musim-lama-${{ github.run_id }}
+          restore-keys: musim-lama-
+
+      - name: Ambil data, latih model, tulis website
+        run: python pembaruan/perbarui.py
+
+      - name: Simpan dan terbitkan
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add index.html pembaruan/ringkasan.json
+          if git diff --cached --quiet; then
+            echo "Tidak ada perubahan."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Perbarui prediksi $(TZ=Asia/Jakarta date +%Y-%m-%d)"
+          git push
+          # Commit dari Actions tidak memicu Pages, jadi minta penerbitan secara langsung.
+          gh api --method POST "repos/${GITHUB_REPOSITORY}/pages/builds"

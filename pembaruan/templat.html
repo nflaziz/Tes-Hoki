@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Prediksi Tujuh Liga Eropa</title><style>:root{color-scheme:light dark;--color-fg:#1d1d1b;--color-fg-muted:#66645e;--color-bg:#fff;--color-panel:#f7f6f2;--color-border-line:#dddad0;--color-ok:#2c7a3f;--color-bad:#b3372c;--color-warn:#b5811c;--cds-chart-muted:#b9b6ab;--font-anthropic-sans:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--font-anthropic-serif:Georgia,"Times New Roman",serif;--cds-font-size-caption:13px;--cds-font-size-body:15px;--cds-font-size-heading:17px;--cds-font-size-title:27px;--cds-font-weight-medium:600;--cds-gap-sm:8px;--cds-gap-md:12px;--cds-gap-lg:20px;--cds-pad-lg:16px;--cds-radius:10px;--c1:#2f6db5;--c2:#c9682a}
+@media(prefers-color-scheme:dark){:root{--color-fg:#eceae4;--color-fg-muted:#a5a298;--color-bg:#1b1b19;--color-panel:#262623;--color-border-line:#3d3c37;--color-ok:#74c087;--color-bad:#ee8a7e;--color-warn:#d9a441;--cds-chart-muted:#77746a;--c1:#6ea4e4;--c2:#e58f55}}
+body{margin:0;padding:20px 16px 40px;background:var(--color-bg)}
+.dash-select{font:inherit;font-size:16px;color:var(--color-fg);background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:8px;padding:7px 10px}
+.kaki{max-width:1080px;margin:28px auto 0;font:13px/1.5 var(--font-anthropic-sans);color:var(--color-fg-muted)}</style></head><body>
+<style>
+.lp{max-width:1080px;margin:0 auto;display:flex;flex-direction:column;gap:var(--cds-gap-lg);color:var(--color-fg);font-family:var(--font-anthropic-sans);font-size:var(--cds-font-size-body);line-height:1.45}
+.lp h1,.lp h2,.lp p{margin:0}
+.lp h1{font-family:var(--font-anthropic-serif);font-weight:400;font-size:var(--cds-font-size-title);line-height:1.2}
+.lp h2{font-size:var(--cds-font-size-heading);font-weight:var(--cds-font-weight-medium)}
+.lp .mut{color:var(--color-fg-muted)}
+.lp .cap{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted)}
+.lp .lead{margin-top:var(--cds-gap-sm);max-width:62ch}
+.lp-tabs{display:flex;gap:var(--cds-gap-md);border-bottom:1px solid var(--color-border-line);overflow-x:auto}
+.lp-tabs button{all:unset;cursor:pointer;padding:10px 2px;white-space:nowrap;color:var(--color-fg-muted);border-bottom:2px solid transparent}
+.lp-tabs button[aria-selected=true]{color:var(--color-fg);border-color:var(--color-fg);font-weight:var(--cds-font-weight-medium)}
+.lp button:focus-visible{outline:2px solid var(--color-fg);outline-offset:2px}
+.lp [hidden]{display:none!important}
+.lp-sec{display:flex;flex-direction:column;gap:var(--cds-gap-lg)}
+.lp-sec[hidden]{display:none}
+.lp-row{display:flex;flex-wrap:wrap;gap:var(--cds-gap-md);align-items:center}
+.lp-seg{display:inline-flex;border:1px solid var(--color-border-line);border-radius:var(--cds-radius);overflow:hidden}
+.lp-seg button{all:unset;cursor:pointer;padding:8px 14px;color:var(--color-fg-muted)}
+.lp-seg button[aria-pressed=true]{background:var(--color-panel);color:var(--color-fg);font-weight:var(--cds-font-weight-medium)}
+.lp-row label{display:flex;align-items:center;gap:8px;min-height:36px}
+.lp-key{display:flex;flex-wrap:wrap;gap:4px 16px}
+.lp-key i,.lp-dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}
+.lp-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:var(--cds-gap-md);min-height:240px}
+.lp-card{background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:var(--cds-radius);padding:var(--cds-pad-lg);display:flex;flex-direction:column;gap:10px;min-width:0}
+.lp-top{display:flex;justify-content:space-between;gap:8px}
+.lp-vs{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:end}
+.lp-vs>div:last-child{text-align:right}.lp-vs>div:nth-child(2){text-align:center}
+.lp-vs .nm{overflow-wrap:anywhere}
+.lp-vs .pc{font-family:var(--font-anthropic-serif);font-size:var(--cds-font-size-title);line-height:1.15;font-variant-numeric:tabular-nums}
+.lp-vs .dr{font-size:var(--cds-font-size-heading);color:var(--color-fg-muted)}
+.lp-vs .win{font-weight:var(--cds-font-weight-medium)}
+.lp-bar{display:flex;gap:2px;height:8px;border-radius:4px;overflow:hidden}
+.lp-cmp{display:grid;grid-template-columns:1fr auto 1fr;gap:4px 10px;font-variant-numeric:tabular-nums;align-items:center}
+.lp-cmp>:nth-child(3n){text-align:right}.lp-cmp>:nth-child(3n+2){text-align:center}
+.lp-form b{display:inline-block;width:1.25em;text-align:center;font-weight:var(--cds-font-weight-medium)}
+.lp .M{color:var(--color-ok)}.lp .K{color:var(--color-bad)}.lp .S{color:var(--color-fg-muted)}
+.lp-abs{border-top:1px solid var(--color-border-line);padding-top:8px;font-size:var(--cds-font-size-caption)}
+.lp-abs p+p{margin-top:4px}
+.lp-scroll{overflow-x:auto}
+.lp-t{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.lp-t th{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);font-weight:400;text-align:left;vertical-align:bottom}
+.lp-t th,.lp-t td{padding:8px 10px 8px 0;border-bottom:1px solid var(--color-border-line);white-space:nowrap}
+.lp-t .n{text-align:right}
+.lp-panel{background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:var(--cds-radius);padding:var(--cds-pad-lg);display:flex;flex-direction:column;gap:var(--cds-gap-md);min-width:0}
+.lp-two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:var(--cds-gap-md)}
+.lp-h{display:grid;grid-template-columns:minmax(90px,auto) 1fr auto;gap:8px 12px;align-items:center;font-variant-numeric:tabular-nums}
+.lp-trk{position:relative;height:16px}
+.lp-trk::before{content:"";position:absolute;left:0;right:0;top:7.5px;height:1px;background:var(--color-border-line)}
+.lp-trk s{position:absolute;top:6px;height:4px;background:var(--cds-chart-muted);opacity:.6}
+.lp-trk i{position:absolute;top:2px;width:12px;height:12px;border-radius:50%;margin-left:-6px}
+.lp-fill{height:12px;border-radius:0 3px 3px 0}
+.lp-note{border-left:3px solid var(--color-warn);padding-left:12px;max-width:68ch}
+@media print{.lp .lp-sec[hidden]{display:flex!important}.lp-sec+.lp-sec{break-before:page}.lp-tabs{display:none}}
+</style>
+<div class="lp">
+<header>
+<h1 id="judul">Prediksi Tujuh Liga Eropa</h1>
+<p class="lead" data-draw="lead">—</p>
+<p class="cap" style="margin-top:6px">Hasil laga sampai <span data-draw="sampai">—</span>. Jam dalam WIB.</p>
+</header>
+<div class="lp-row"><label>Liga <select class="dash-select lp-liga" aria-label="Pilih liga"><option value="">Semua liga</option><option>Liga Inggris</option><option>La Liga</option><option>Serie A</option><option>Bundesliga</option><option>Ligue 1</option><option>Eredivisie</option><option>Primeira Liga</option></select></label></div>
+<nav class="lp-tabs" role="tablist" aria-label="Bagian">
+<button role="tab" data-tab="prediksi" aria-selected="true">Prediksi</button>
+<button role="tab" data-tab="tim" aria-selected="false">Kekuatan tim</button>
+<button role="tab" data-tab="pemain" aria-selected="false">Pemain</button>
+<button role="tab" data-tab="rekam" aria-selected="false">Rekam jejak</button>
+</nav>
+
+<section class="lp-sec" id="prediksi">
+<div class="lp-row">
+<div class="lp-seg" role="group" aria-label="Putaran"><button data-week="1" aria-pressed="true">Laga terdekat</button><button data-week="2" aria-pressed="false">Laga setelahnya</button></div>
+<label><input type="checkbox" class="lp-only"> Hanya peluang 50% ke atas</label>
+<label>Urutkan <select class="dash-select lp-sort" aria-label="Urutkan laga"><option value="w">Waktu</option><option value="p">Peluang tertinggi</option></select></label>
+</div>
+<div class="lp-key cap"><span><i style="background:var(--lp1)"></i>Tuan rumah menang</span><span><i style="background:var(--cds-chart-muted)"></i>Seri</span><span><i style="background:var(--lp2)"></i>Tamu menang</span><span>M menang, S seri, K kalah. Laga terbaru di kanan.</span></div>
+<p class="cap lp-w19" hidden>Peluang ini belum memperhitungkan hasil laga terdekat, jadi masih bisa berubah.</p>
+<div class="lp-cards" data-draw="cards" data-source="laga"></div>
+<div class="lp-row"><div class="lp-seg"><button class="lp-allc" aria-pressed="false">Tampilkan semua laga</button></div><span class="cap" data-draw="ncard">—</span></div>
+<p class="lp-note">Data pemain absen baru tersedia untuk Liga Inggris dan belum mengubah angka peluang. Model ini belum mengalahkan odds bandar, jadi jangan dijadikan dasar taruhan.</p>
+</section>
+
+<section class="lp-sec" id="tim" hidden>
+<div class="lp-panel" id="kekuatan" data-embeddable>
+<h2>Perkiraan gol melawan tim rata-rata</h2>
+<p class="cap">Diurutkan dari selisih terbaik. Dihitung dari gol dan tembakan tepat sasaran, dengan laga terbaru berbobot lebih besar.</p>
+<div class="lp-key cap"><span><i style="background:var(--lp1)"></i>Mencetak</span><span><i style="background:var(--lp2)"></i>Kebobolan</span></div>
+<div class="lp-h" data-draw="kuat" data-source="tim"></div>
+</div>
+<div class="lp-panel" id="klasemen">
+<h2>Klasemen dan performa</h2>
+<div class="lp-scroll"><table class="lp-t" data-source="tim" data-row-key="tim"><thead><tr><th class="n" data-field="posisi">No</th><th data-field="tim">Tim</th><th class="n" data-field="main">Main</th><th class="n" data-field="selisih">Selisih gol</th><th class="n" data-field="poin">Poin</th><th data-field="form">5 laga terakhir</th><th class="n" data-field="elo">Elo</th><th class="n" data-field="sot">Tembakan tepat<br>per laga</th></tr></thead><tbody data-draw="klas"></tbody></table></div>
+<p class="cap">Elo adalah skor kekuatan dari hasil pertandingan. Makin tinggi, makin kuat, tetapi hanya bisa dibandingkan dalam liga yang sama.</p>
+</div>
+</section>
+
+<section class="lp-sec" id="pemain" hidden>
+<p class="lp-note lp-noing" hidden>Data cedera dan dampak pemain baru tersedia untuk Liga Inggris. Pilih Liga Inggris atau Semua liga untuk melihatnya.</p>
+<div class="lp-row lp-ing"><label>Tim <select class="dash-select" data-draw="pilih" data-source="tim" aria-label="Pilih tim"></select></label></div>
+<div class="lp-panel lp-ing" id="absen">
+<h2>Cedera, skorsing, dan diragukan di Liga Inggris</h2>
+<p class="cap">Status per {{TANGGAL}}. Diurutkan dari pemain yang paling sering jadi starter dalam 8 laga terakhir timnya.</p>
+<div class="lp-scroll"><table class="lp-t" data-source="absen" data-row-key="pid"><thead><tr><th data-field="pemain">Pemain</th><th data-field="tim">Tim</th><th data-field="status">Status</th><th class="n" data-field="peluang">Peluang<br>main (%)</th><th data-field="kembali">Perkiraan<br>kembali</th><th class="n" data-field="starter8">Starter<br>dari 8</th><th class="n" data-field="dampak">Nilai<br>dampak</th></tr></thead><tbody data-draw="absen"></tbody></table></div>
+</div>
+<div class="lp-panel lp-ing" id="dampak">
+<h2>Pemain paling berdampak di Liga Inggris</h2>
+<p class="cap">Nilai 0–100 membandingkan pemain dengan pemain lain di posisi yang sama, dari skor kontribusi per 90 menit versi Fantasy Premier League. Minimal 450 menit musim ini.</p>
+<div class="lp-scroll"><table class="lp-t" data-source="pemain" data-row-key="pid"><thead><tr><th data-field="pemain">Pemain</th><th data-field="tim">Tim</th><th data-field="posisi">Posisi</th><th class="n" data-field="dampak">Nilai<br>dampak</th><th class="n" data-field="menit">Menit</th><th class="n" data-field="gol">Gol</th><th class="n" data-field="assist">Assist</th><th class="n" data-field="xgi">xG + xA</th></tr></thead><tbody data-draw="top"></tbody></table></div>
+<p class="cap" data-draw="topnote">—</p>
+</div>
+</section>
+
+<section class="lp-sec" id="rekam" hidden>
+<div class="lp-two">
+<div class="lp-panel" id="ketepatan" data-embeddable>
+<h2>Seberapa sering tebakan tepat</h2>
+<p class="cap">Sejak musim 2024-25, <span data-draw="nsemua">—</span> laga</p>
+<div class="lp-h" data-draw="semua" data-source="uji"></div>
+<p class="cap">Musim ini saja, <span data-draw="nini">—</span> laga</p>
+<div class="lp-h" data-draw="ini" data-source="uji"></div>
+</div>
+<div class="lp-panel" id="keyakinan" data-embeddable>
+<h2>Apakah angka peluangnya bisa dipercaya</h2>
+<p class="cap">Titik yang berdekatan berarti peluang model sesuai kenyataan.</p>
+<div class="lp-key cap"><span><i style="background:var(--lp1)"></i>Peluang menurut model</span><span><i style="background:var(--lp2)"></i>Yang benar-benar tepat</span></div>
+<div class="lp-h" data-draw="kal" data-source="keyakinan"></div>
+</div>
+</div>
+<div class="lp-panel" id="per-liga">
+<h2>Ketepatan per liga sejak 2024-25</h2>
+<div class="lp-scroll"><table class="lp-t" data-source="uji" data-row-key="id"><thead><tr><th data-field="liga">Liga</th><th class="n" data-field="model">Model (%)</th><th class="n" data-field="bandar">Bandar (%)</th><th class="n" data-field="kandang">Tuan<br>rumah (%)</th><th class="n" data-field="laga">Laga</th></tr></thead><tbody data-draw="perliga"></tbody></table></div>
+<p class="cap">Setelan model dipilih dari data Liga Inggris, lalu dipakai tanpa diubah di liga lain. Bandar berarti menebak favorit menurut odds rata-rata.</p>
+</div>
+<div class="lp-panel" id="uji-pemain">
+<h2>Uji dampak pemain di Liga Inggris</h2>
+<p>Tanpa data pemain, tebakan tepat <span data-draw="up0" data-source="uji" data-field="model" data-where="id=pemain-tanpa">—</span>%. Dengan data pemain inti yang tidak bermain, <span data-draw="up1" data-source="uji" data-field="model" data-where="id=pemain-dengan">—</span>%.</p>
+<p class="mut">Uji ini dilakukan sekali pada 29 Des 2026 dengan 930 laga. Selisihnya masih bisa terjadi karena kebetulan, jadi peluang di halaman Prediksi belum memakainya.</p>
+</div>
+<div class="lp-panel" id="riwayat">
+<h2>Tebakan musim ini</h2>
+<p class="cap">Dihitung ulang hanya dari data yang tersedia sebelum tiap laga, bukan prediksi yang diterbitkan saat itu.</p>
+<div class="lp-scroll"><table class="lp-t" data-source="riwayat" data-row-key="no"><thead><tr><th data-field="tgl">Tanggal</th><th data-field="liga">Liga</th><th data-field="tuan">Tuan rumah</th><th data-field="skor">Skor</th><th data-field="tamu">Tamu</th><th data-field="tebakan">Tebakan</th><th class="n" data-field="peluang">Peluang (%)</th><th data-field="hasil">Hasil</th></tr></thead><tbody data-draw="riw"></tbody></table></div>
+<div class="lp-seg" style="align-self:flex-start"><button class="lp-more" aria-pressed="false">Tampilkan 200 laga</button></div>
+</div>
+</section>
+</div>
+
+<footer class="kaki">Sumber: Football-Data.co.uk (hasil dan odds), Fantasy Premier League (pemain), ESPN (jadwal). Diperbarui {{WAKTU}} WIB, otomatis setiap Selasa dan Jumat.</footer>
+<script>const DATA=/*DATA*/;
+const gambar={};window.dash={colors:['var(--c1)','var(--c2)'],data:id=>({status:'ok',data:DATA[id]}),setLink:t=>history.replaceState(null,'','#'+t),
+draw(n,f){if(f)gambar[n]=f;document.querySelectorAll('[data-draw="'+n+'"]').forEach(e=>gambar[n](e));}};</script>
+<script>
+const $=(s)=>[...document.querySelectorAll('.lp '+s)];
+document.querySelectorAll('.lp').forEach(e=>{e.style.setProperty('--lp1',dash.colors[0]);e.style.setProperty('--lp2',dash.colors[1]);});
+const h=(t,a,...k)=>{const e=document.createElement(t);for(const[n,v]of Object.entries(a||{}))n==='style'?e.style.cssText=v:e.setAttribute(n,v);e.append(...k.filter(x=>x!=null));return e;};
+const nf=(v,d)=>v==null?'–':Number(v).toLocaleString('id-ID',{minimumFractionDigits:d||0,maximumFractionDigits:d||0});
+const st={week:1,only:false,team:'',all:false,liga:'',sort:'w',cards:false};
+const inL=r=>!st.liga||r.liga===st.liga,key=()=>st.liga||'Semua liga';
+const setL=v=>{st.liga=v;$('.lp-liga').forEach(s=>{s.value=v;});const e=!v||v==='Liga Inggris';$('.lp-ing').forEach(x=>{x.hidden=!e;});$('.lp-noing').forEach(x=>{x.hidden=e;});['lead','sampai','cards','ncard','kuat','klas','kal','nsemua','nini','semua','ini','riw'].forEach(n=>dash.draw(n));};
+const rows=(id,el)=>{const g=dash.data(id);if(g.status==='ok')return g.data;el.replaceChildren(g.status==='error'?(el.tagName==='TBODY'?h('tr',{},h('td',{colspan:'9'},'Data gagal dimuat.')):'Data gagal dimuat.'):'');return null;};
+const form=(s)=>h('span',{class:'lp-form'},...String(s).split(' ').map(c=>h('b',{class:c},c)));
+// tab
+const go=(t,link)=>{if(!$('.lp-sec').some(s=>s.id===t))return;$('.lp-sec').forEach(s=>{s.hidden=s.id!==t;});$('.lp-tabs button').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.tab===t)));if(t==='tim'&&!st.liga)setL('Liga Inggris');if(link)dash.setLink(t);};
+$('.lp-tabs button').forEach(b=>b.addEventListener('click',()=>go(b.dataset.tab,true)));
+$('[data-week]').forEach(b=>b.addEventListener('click',()=>{st.week=+b.dataset.week;$('[data-week]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));$('.lp-w19').forEach(x=>{x.hidden=st.week!==2;});dash.draw('cards');dash.draw('ncard');}));
+$('.lp-liga').forEach(s=>s.addEventListener('change',()=>{const t=$('.lp-sec').find(x=>!x.hidden);setL(!s.value&&t&&t.id==='tim'?'Liga Inggris':s.value);}));
+$('.lp-sort').forEach(s=>s.addEventListener('change',()=>{st.sort=s.value;dash.draw('cards');}));
+$('.lp-allc').forEach(b=>b.addEventListener('click',()=>{st.cards=!st.cards;b.setAttribute('aria-pressed',String(st.cards));dash.draw('cards');dash.draw('ncard');}));
+$('.lp-only').forEach(c=>c.addEventListener('change',()=>{st.only=c.checked;dash.draw('cards');dash.draw('ncard');}));
+$('.lp-more').forEach(b=>b.addEventListener('click',()=>{st.all=!st.all;b.setAttribute('aria-pressed',String(st.all));dash.draw('riw');}));
+
+dash.draw('lead',el=>{const g=dash.data('laga');if(g.status!=='ok'){el.replaceChildren('—');return;}
+ const w=g.data.filter(r=>r.putaran===1&&inL(r)),top=w.filter(r=>r.unggul!=='Seri').sort((a,b)=>b.peluang-a.peluang)[0],m=w.filter(r=>r.peluang>=50).length;
+ if(!top){el.replaceChildren('—');return;}
+ el.replaceChildren('Unggulan terkuat di laga terdekat adalah ',h('b',{},top.unggul),' dengan peluang menang ',h('b',{'data-source':'laga','data-field':'peluang','data-where':'id='+top.id},String(top.peluang)),`% melawan ${top.unggul===top.tuan?top.tamu:top.tuan} (${top.liga}, ${top.hari}). Dari ${w.length} laga, ${m} punya unggulan dengan peluang 50% ke atas.`);});
+dash.draw('sampai',el=>{const g=dash.data('riwayat');el.textContent=g.status==='ok'&&g.data.some(inL)?g.data.find(inL).tgl+' '+g.data.find(inL).urut.slice(0,4):'—';});
+
+const pick=D=>{const L=D.filter(r=>r.putaran===st.week&&inL(r)&&(!st.only||r.peluang>=50));return st.sort==='p'?L.sort((a,b)=>b.peluang-a.peluang):L;};
+dash.draw('ncard',el=>{const g=dash.data('laga');if(g.status!=='ok'){el.textContent='—';return;}const n=pick(g.data).length;el.textContent=`${st.cards?n:Math.min(12,n)} dari ${n} laga ditampilkan`;});
+dash.draw('cards',el=>{const D=rows('laga',el);if(!D)return;
+ const A=pick(D),L=st.cards?A:A.slice(0,12);
+ if(!L.length){el.replaceChildren(h('p',{class:'mut'},'Tidak ada laga dengan peluang 50% ke atas di pilihan ini.'));return;}
+ el.replaceChildren(...L.map(r=>{const m=(f,v)=>h('span',{'data-source':'laga','data-field':f,'data-where':'id='+r.id},String(v));
+  const side=(n,f,v,w)=>h('div',{class:w?'win':''},h('div',{class:'pc'},m(f,v),'%'),h('div',{class:'nm'},n));
+  const abs=(n,c,t)=>c?h('p',{},h('b',{},n+': '),t):null;
+  return h('article',{class:'lp-card',id:'laga-'+r.id},
+   h('div',{class:'lp-top cap'},h('span',{},`${r.liga} · ${r.hari}, ${r.jam}`),h('span',{},r.yakin)),
+   h('div',{class:'lp-vs'},side(r.tuan,'p1',r.p1,r.unggul===r.tuan),h('div',{},h('div',{class:'dr'},m('px',r.px),'%'),h('div',{class:'mut'},'Seri')),side(r.tamu,'p2',r.p2,r.unggul===r.tamu)),
+   h('div',{class:'lp-bar',role:'img','aria-label':`${r.tuan} ${r.p1}%, seri ${r.px}%, ${r.tamu} ${r.p2}%`},h('div',{style:`width:${r.p1}%;background:var(--lp1)`}),h('div',{style:`width:${r.px}%;background:var(--cds-chart-muted)`}),h('div',{style:`width:${r.p2}%;background:var(--lp2)`})),
+   h('div',{class:'lp-cmp'},m('elo1',r.elo1),h('span',{class:'cap'},'Elo'),m('elo2',r.elo2),form(r.form1),h('span',{class:'cap'},'5 laga terakhir'),form(r.form2)),
+   r.absen1==null?null:h('div',{class:'lp-abs'},h('p',{class:'cap'},r.absen1+r.absen2?'Pemain inti absen atau diragukan':'Tidak ada pemain inti yang absen atau diragukan'),abs(r.tuan,r.absen1,r.nama1),abs(r.tamu,r.absen2,r.nama2)));}));});
+
+const pair=(el,D,a,b,max,lab,d,u)=>el.replaceChildren(...D.flatMap(r=>{const x=v=>v/max*100,l=Math.min(r[a],r[b]),g=Math.max(r[a],r[b]);
+ return[h('span',{},r[lab]),h('div',{class:'lp-trk',role:'img','aria-label':`${r[lab]}: ${nf(r[a],d)} dan ${nf(r[b],d)}`},h('s',{style:`left:${x(l)}%;width:${x(g-l)}%`}),h('i',{style:`left:${x(r[b])}%;background:var(--lp2)`}),h('i',{style:`left:${x(r[a])}%;background:var(--lp1)`})),h('span',{},`${nf(r[a],d)}${u} / ${nf(r[b],d)}${u}`)];}));
+dash.draw('kuat',el=>{const D=rows('tim',el);if(D)pair(el,D.filter(inL).sort((a,b)=>(b.serang-b.bertahan)-(a.serang-a.bertahan)),'serang','bertahan',2.6,'tim',2,'');});
+dash.draw('kal',el=>{const D=rows('keyakinan',el);if(D)pair(el,D.filter(r=>r.liga===key()),'janji','nyata',100,'kelompok',0,'%');});
+const tr=(k,...c)=>h('tr',{'data-key':encodeURIComponent(k)},...c.map(x=>Array.isArray(x)?h('td',{class:'n'},x[0]):h('td',{},x??'–')));
+dash.draw('klas',el=>{const D=rows('tim',el);if(D)el.replaceChildren(...D.filter(inL).map(r=>tr(r.tim,[nf(r.posisi)],r.tim,[nf(r.main)],[(r.selisih>0?'+':'')+r.selisih],[nf(r.poin)],form(r.form),[String(r.elo)],[nf(r.sot,1)])));});
+dash.draw('pilih',s=>{const g=dash.data('tim');s.replaceChildren(new Option('Semua tim',''),...(g.status==='ok'?g.data.filter(r=>r.liga==='Liga Inggris').map(r=>r.tim).sort():[]).map(t=>new Option(t,t)));s.value=st.team;s.onchange=()=>{st.team=s.value;['absen','top','topnote'].forEach(n=>dash.draw(n));};});
+const byT=D=>D.filter(r=>!st.team||r.tim===st.team);
+dash.draw('absen',el=>{const D=rows('absen',el);if(!D)return;const L=byT(D);el.replaceChildren(...(L.length?L.map(r=>tr(r.pid,r.pemain,r.tim,h('span',{class:r.status==='Diragukan'?'':'K'},r.status),[nf(r.peluang)],r.kembali||'–',[nf(r.starter8)],[nf(r.dampak)])):[h('tr',{},h('td',{colspan:'7'},'Tidak ada pemain yang tercatat.'))]));});
+dash.draw('top',el=>{const D=rows('pemain',el);if(D)el.replaceChildren(...byT(D).slice(0,20).map(r=>tr(r.pid,r.pemain,r.tim,r.posisi,[nf(r.dampak)],[nf(r.menit)],[nf(r.gol)],[nf(r.assist)],[nf(r.xgi,1)])));});
+dash.draw('topnote',el=>{const g=dash.data('pemain');if(g.status!=='ok'){el.textContent='—';return;}const n=byT(g.data).length;el.textContent=`Menampilkan ${Math.min(20,n)} dari ${n} pemain. Pilih tim untuk melihat pemain lain.`;});
+const U=(g,id)=>g.data.find(r=>r.id===id);
+for(const[n,id]of[['up0','pemain-tanpa'],['up1','pemain-dengan']])dash.draw(n,el=>{const g=dash.data('uji'),r=g.status==='ok'&&U(g,id);el.textContent=r?nf(r.model,1):'—';});
+for(const[n,k]of[['nsemua','semua'],['nini','ini']])dash.draw(n,el=>{const g=dash.data('uji'),r=g.status==='ok'&&U(g,key()+'-'+k);el.replaceChildren(r?h('span',{'data-source':'uji','data-field':'laga','data-where':'id='+encodeURIComponent(r.id)},nf(r.laga)):'—');});
+for(const k of['semua','ini'])dash.draw(k,el=>{const D=rows('uji',el);if(!D)return;const r=D.find(x=>x.id===key()+'-'+k);if(!r){el.replaceChildren();return;}el.replaceChildren(...[['Model','model'],['Favorit bandar','bandar'],['Selalu tuan rumah','kandang']].flatMap(([t,f])=>[h('span',{},t),h('div',{},h('div',{class:'lp-fill',style:`width:${r[f]}%;background:${f==='model'?'var(--lp1)':'var(--cds-chart-muted)'}`})),h('span',{},nf(r[f],1)+'%')]));});
+dash.draw('perliga',el=>{const D=rows('uji',el);if(D)el.replaceChildren(...D.filter(r=>r.lingkup==='semua').map(r=>tr(r.id,r.liga,[nf(r.model,1)],[nf(r.bandar,1)],[nf(r.kandang,1)],[nf(r.laga)])));});
+dash.draw('riw',el=>{const D=rows('riwayat',el);if(D)el.replaceChildren(...D.filter(inL).slice(0,st.all?200:20).map(r=>tr(r.no,r.tgl,r.liga,r.tuan,r.skor,r.tamu,r.tebakan,[nf(r.peluang)],h('span',{class:r.hasil==='Tepat'?'M':'K'},r.hasil))));});
+if(location.hash.length>1)go(location.hash.slice(1),false);
+</script>
+
+</body></html>
