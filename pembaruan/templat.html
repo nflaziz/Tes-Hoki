@@ -146,9 +146,29 @@ details.ide{border-top:1px solid var(--garis);border-bottom:1px solid var(--gari
 details.ide summary{cursor:pointer;font:750 25px/1.1 Sempit,sans-serif;padding:14px 0}
 details.ide p{margin:0 0 12px;max-width:66ch}
 select.dash-select{min-height:44px;border:1.5px solid var(--garis);border-radius:6px;background:var(--dasar);padding:0 12px;font-size:16px}
+/* rekomendasi */
+.kat{display:grid;grid-template-columns:repeat(3,1fr);border:1.5px solid var(--garis);border-radius:6px;overflow:hidden;margin-bottom:14px}
+.kat button{border:0;border-left:1.5px solid var(--garis);background:none;min-height:58px;padding:6px 4px;cursor:pointer;color:var(--redup);font:700 21px/1.1 Sempit,sans-serif}
+.kat button:first-child{border-left:0}
+.kat button small{display:block;font:500 13px/1.3 Sofia,sans-serif}
+.kat button[aria-pressed=true]{background:var(--tinta);color:var(--dasar)}
+.kat button:focus-visible{outline-offset:-4px}
+.rek{list-style:none;margin:14px 0 0;padding:0;border-top:2px solid var(--tinta)}
+.rek li{display:grid;grid-template-columns:62px 1fr auto;gap:0 12px;align-items:center;border-bottom:1px solid var(--garis);min-height:64px}
+.rek .bk{grid-column:1/3;display:grid;grid-template-columns:subgrid;align-items:center;border:0;background:none;padding:10px 0;text-align:left;cursor:pointer}
+.rek .pc{font:800 27px/1 Sempit,sans-serif;font-variant-numeric:tabular-nums;border-left:5px solid var(--c);padding-left:9px;align-self:stretch;display:flex;align-items:center}
+.rek b{display:block;font:700 20px/1.2 Sempit,sans-serif}
+.rek .wk{text-align:right}
+.nav button{letter-spacing:-.01em}
+.rek .gt{border:0;background:none;min-height:44px;min-width:52px;padding:0 0 0 8px;cursor:pointer;text-decoration:underline;color:var(--redup);font-size:14px}
+.tiket{background:var(--rumput);color:#fff;border:2px solid var(--kapur);box-shadow:0 0 0 1px var(--tepi);border-radius:6px;padding:14px 16px;display:grid;grid-template-columns:auto 1fr;gap:4px 18px;align-items:center}
+.tiket output{font:800 64px/1 Sempit,sans-serif;font-variant-numeric:tabular-nums}
+.tiket p{font-size:15px}
+.tiket label{grid-column:1/-1;margin-top:8px;font-weight:600}
+.tiket input{grid-column:1/-1;width:100%;height:36px;accent-color:var(--tamu);margin:0;cursor:pointer}
 /* navigasi */
 .nav{position:fixed;inset:auto 0 0;background:var(--dasar);border-top:1px solid var(--garis);padding-bottom:env(safe-area-inset-bottom);z-index:5}
-.nav div{display:grid;grid-template-columns:repeat(4,1fr);max-width:820px;margin:auto}
+.nav div{display:grid;grid-template-columns:repeat(5,1fr);max-width:820px;margin:auto}
 .nav button{border:0;background:none;min-height:60px;padding:8px 2px 6px;font-size:13px;font-weight:550;color:var(--redup);cursor:pointer;border-top:3px solid transparent;margin-top:-1px}
 .nav button[aria-selected=true]{color:var(--tinta);border-color:var(--tinta);font-weight:700}
 .nav svg{display:block;width:24px;height:24px;margin:0 auto 2px;stroke:currentColor;fill:none;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
@@ -175,6 +195,15 @@ select.dash-select{min-height:44px;border:1.5px solid var(--garis);border-radius
 <button type="button" class="tb pol lagi" id="lagi"></button>
 <p class="cat">Hasil laga sampai <span id="sampai">–</span>. Semua jam dalam WIB. Peluang berasal dari odds bandar yang dikoreksi. Laga yang belum punya odds memakai model sendiri. Ketepatannya setara bandar, bukan lebih baik, jadi jangan dijadikan dasar taruhan. Data pemain absen baru tersedia untuk Liga Inggris dan tidak mengubah angka peluang.</p>
 </div></section>
+
+<section id="rekomendasi" class="w" hidden>
+<div class="bag"><h2>Pilihan rekomendasi</h2><p class="sm">Laga 7 hari ke depan yang sudah punya odds. Pilih liga di atas untuk mempersempit.</p>
+<div class="kat" role="group" aria-label="Kategori"><button type="button" data-kat="tinggi" aria-pressed="true">66% ke atas<small>Peluang tinggi</small></button><button type="button" data-kat="sedang" aria-pressed="false">55–65%<small>Peluang sedang</small></button><button type="button" data-kat="parlay" aria-pressed="false">Parlay<small>8–15 tim</small></button></div>
+<div id="rtunggal"><span class="seg" role="group" aria-label="Jenis tebakan"><button type="button" data-jenis="" aria-pressed="true">Campuran</button><button type="button" data-jenis="menang" aria-pressed="false">Menang/kalah</button><button type="button" data-jenis="gol" aria-pressed="false">Over/under</button></span><p class="sm" id="rket" style="margin-top:10px"></p></div>
+<div id="rparlay" hidden><div class="tiket"><output id="rgab" for="rjml"></output><p id="ruji"></p><label for="rjml" id="rjlab"></label><input type="range" id="rjml" min="8" max="15" step="1" value="8"></div><p class="sm" style="margin-top:10px">Satu tebakan per laga, separuh menang/kalah dan separuh over/under, diambil dari peluang tertinggi. Tekan Ganti untuk menukar satu pilihan. <button type="button" class="gt" id="rulang" style="border:0;background:none;padding:8px 0;text-decoration:underline;cursor:pointer">Kembalikan susunan awal</button></p></div>
+<ul class="rek" id="rlist"></ul>
+<p class="cat">Semua angka adalah perkiraan, bukan jaminan. Model ini tidak mengalahkan bandar, dan potongan bandar berlipat di setiap pilihan parlay. Gunakan sebagai simulasi, bukan dasar taruhan.</p></div>
+</section>
 
 <section id="tim" class="w" hidden>
 <div class="bag" id="kekuatan"><h2>Peta kekuatan</h2><p class="sm">Perkiraan gol melawan tim rata-rata, dari gol, xG, dan tembakan tepat sasaran. Kanan atas paling kuat: banyak mencetak, sedikit kebobolan. Ketuk titik untuk melihat tim.</p><svg class="sebar" id="sebar" role="img" aria-label="Peta gol dicetak dan kebobolan tiap tim. Angkanya juga tersedia lewat klasemen di bawah."></svg><div class="kartu" id="kartu" aria-live="polite"></div></div>
@@ -206,7 +235,7 @@ select.dash-select{min-height:44px;border:1.5px solid var(--garis);border-radius
 <div class="bag"><h2>Tebakan musim ini</h2><p class="sm">Dihitung ulang hanya dari data sebelum tiap laga, bukan prediksi yang tayang saat itu.</p><div class="gulir"><table class="t"><thead><tr><th>Tanggal</th><th>Laga</th><th>Skor</th><th>Tebakan</th><th class="n">Peluang</th><th>Hasil</th></tr></thead><tbody id="riw"></tbody></table></div><button type="button" class="tb pol lagi" id="rlagi"></button></div>
 </section>
 </main>
-<nav class="nav" aria-label="Bagian"><div role="tablist"><button type="button" role="tab" data-tab="prediksi" aria-selected="true"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="1"/><path d="M12 5v14M2 9h4v6H2M22 9h-4v6h4"/></svg>Prediksi</button><button type="button" role="tab" data-tab="tim" aria-selected="false"><svg viewBox="0 0 24 24"><path d="M8 3 3 6l1.5 4L7 9v12h10V9l2.5 1L21 6l-5-3a4 4 0 0 1-8 0Z"/></svg>Tim</button><button type="button" role="tab" data-tab="pemain" aria-selected="false"><svg viewBox="0 0 24 24"><circle cx="12" cy="7" r="4"/><path d="M4 21c0-5 3.500-7 8-7s8 2 8 7"/></svg>Pemain</button><button type="button" role="tab" data-tab="rekam" aria-selected="false"><svg viewBox="0 0 24 24"><path d="M3 12.500 9 18 21 6"/></svg>Rekam jejak</button></div></nav>
+<nav class="nav" aria-label="Bagian"><div role="tablist"><button type="button" role="tab" data-tab="prediksi" aria-selected="true"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="1"/><path d="M12 5v14M2 9h4v6H2M22 9h-4v6h4"/></svg>Prediksi</button><button type="button" role="tab" data-tab="rekomendasi" aria-selected="false"><svg viewBox="0 0 24 24"><path d="M4 4h16v5a3 3 0 0 0 0 6v5H4v-5a3 3 0 0 0 0-6ZM9 9h6M9 15h6"/></svg>Pilihan</button><button type="button" role="tab" data-tab="tim" aria-selected="false"><svg viewBox="0 0 24 24"><path d="M8 3 3 6l1.5 4L7 9v12h10V9l2.5 1L21 6l-5-3a4 4 0 0 1-8 0Z"/></svg>Tim</button><button type="button" role="tab" data-tab="pemain" aria-selected="false"><svg viewBox="0 0 24 24"><circle cx="12" cy="7" r="4"/><path d="M4 21c0-5 3.500-7 8-7s8 2 8 7"/></svg>Pemain</button><button type="button" role="tab" data-tab="rekam" aria-selected="false"><svg viewBox="0 0 24 24"><path d="M3 12.500 9 18 21 6"/></svg>Rekam jejak</button></div></nav>
 <dialog class="pbd" id="pb-dialog" aria-labelledby="pb-judul">
 <h2 id="pb-judul">Aktifkan tombol di perangkat ini</h2>
 <p>Khusus pemilik website, cukup sekali.</p>
@@ -299,7 +328,7 @@ function daftar(){
  const L=st.semua?A:A.slice(0,15),out=[];let h0='';
  for(const r of L){if(st.sort==='w'&&r.hari!==h0){h0=r.hari;if(!judul.has(h0))judul.set(h0,h('li',{class:'hari'},hari(r)));out.push(judul.get(h0));}
   if(!simpan.has(r.id))simpan.set(r.id,buatLaga(r));const li=simpan.get(r.id);li.querySelector('.jm').replaceChildren(...(st.sort==='p'?[r.hari.replace(/^\w+, /,''),h('br'),r.jam]:[r.jam]));out.push(li);}
- id('daftar').replaceChildren(...(out.length?out:[h('li',{class:'sm',style:'padding:24px 0'},q?`Tidak ada laga untuk "${st.q.trim()}". Periksa ejaan atau pilih Semua liga.`:'Tidak ada laga yang cocok dengan saringan ini.')]));
+ id('daftar').replaceChildren(...(out.length?out:[h('li',{class:'sm',style:'padding:24px 0'},q?`Tidak ada laga untuk "${st.q.trim()}". Periksa ejaan atau pilih Semua.`:'Tidak ada laga yang cocok dengan saringan ini.')]));
  id('lagi').hidden=A.length<=15;id('lagi').textContent=st.semua?'Tampilkan lebih sedikit':`Tampilkan semua ${A.length} laga`;
  $('[data-week]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.week===st.week&&!q)));id('only').setAttribute('aria-pressed',String(st.only));id('sort').setAttribute('aria-pressed',String(st.sort==='p'));id('nanti').hidden=st.week!==2||!!q;
 }
@@ -356,8 +385,46 @@ function rekam(){
  id('rlagi').textContent=st.riw?'Tampilkan lebih sedikit':`Tampilkan ${Math.min(200,R.length)} laga terakhir`;
 }
 
-const GB={prediksi(){hero();daftar();},tim,pemain,rekam};
-function liga(v){st.liga=v;$('.liga button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.l===v)));GB[st.bag]();}
+// rekomendasi
+const rk={kat:'tinggi',jenis:'',n:8,ganti:[]};
+const UJIP={8:30,9:26,10:22,11:17,12:15,13:10,14:6,15:6}; // persen parlay yang tembus semua dalam uji 89 pekan sejak 2024-25
+function tebakan(semuaGaris){
+ const out=[];
+ for(const r of DATA.laga){if(!inL(r)||!dekat(r)||r.o1==null)continue;
+  const k=r.p1>=r.p2;out.push({r,k:r.id+'m',j:'menang',p:k?r.p1:r.p2,t:`${k?r.tuan:r.tamu} menang`,c:k?'var(--tuan)':'var(--tamu)'});
+  if(r.over==null)continue;
+  for(const[g,o,u]of[['1,5',r.over15,r.u15],['2,5',r.over,r.u25],['3,5',r.over35,r.u35]]){if(!semuaGaris&&g!=='2,5')continue;out.push({r,k:r.id+g,j:'gol',p:Math.max(o,u),t:`${o>=u?'Over':'Under'} ${g} gol`,c:'var(--rumput)'});}}
+ return out.sort((a,b)=>b.p-a.p||wkt(a.r)-wkt(b.r));
+}
+function susun(){
+ const A=tebakan(true).filter(x=>!rk.ganti.includes(x.k)),M=A.filter(x=>x.j==='menang'),G=A.filter(x=>x.j==='gol'),pakai=new Set(),L=[];let nm=Math.ceil(rk.n/2),ng=Math.floor(rk.n/2);
+ while(nm+ng>0){const m=nm>=ng,S=m?M:G,x=S.find(y=>!pakai.has(y.r.id));if(!x)return null;pakai.add(x.r.id);L.push(x);m?nm--:ng--;}
+ return L.sort((a,b)=>b.p-a.p);
+}
+function barisR(x,ganti){return h('li',{},h('button',{class:'bk',type:'button','aria-label':`${x.t}, peluang ${x.p} persen, ${x.r.tuan} lawan ${x.r.tamu}. Buka rincian`,onclick:()=>{go('prediksi',true);bukaLaga(x.r);}},h('span',{class:'pc',style:`--c:${x.c}`},x.p+'%'),h('span',{},h('b',{},x.t),h('span',{class:'sm'},`${x.r.tuan} v ${x.r.tamu}`,ganti?h('br'):null,ganti?`${x.r.hari}, ${x.r.jam}`:null))),ganti?h('button',{class:'gt',type:'button','aria-label':`Ganti ${x.t}`,onclick:()=>{rk.ganti.push(x.k);rekomendasi();}},'Ganti'):h('span',{class:'sm wk angka'},x.r.hari,h('br'),x.r.jam));}
+function rekomendasi(){
+ const P=rk.kat==='parlay',U=id('rlist');$('[data-kat]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.kat===rk.kat)));$('[data-jenis]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.jenis===rk.jenis)));
+ id('rtunggal').hidden=P;id('rparlay').hidden=!P;
+ const kosong=t=>U.replaceChildren(h('li',{class:'sm',style:'display:block;padding:20px 0'},t));
+ if(!P){
+  const T=rk.kat==='tinggi',L=tebakan(false).filter(x=>(T?x.p>=66:x.p>=55&&x.p<=65)&&(!rk.jenis||x.j===rk.jenis));
+  id('rket').textContent=(T?{'':'Dalam uji, tebakan seperti ini tepat 74%.',menang:'Dalam uji, tebakan seperti ini tepat 75%.',gol:'Dalam uji, tebakan seperti ini tepat 71%.'}:{'':'Dalam uji, tebakan seperti ini tepat 59%.',menang:'Dalam uji, tebakan seperti ini tepat 58%.',gol:'Dalam uji, tebakan seperti ini tepat 60%.'})[rk.jenis]+` Ada ${L.length} pilihan. Over/under memakai garis 2,5.`;
+  L.length?U.replaceChildren(...L.map(x=>barisR(x,false))):kosong('Belum ada pilihan di kategori ini. Coba pilih Semua atau kembali saat odds bertambah.');return;
+ }
+ id('rjlab').textContent=`Jumlah tim: ${rk.n}`;id('rulang').hidden=!rk.ganti.length;
+ const L=susun();
+ if(!L){id('rgab').textContent='–';id('ruji').textContent='Laga yang tersedia belum cukup.';kosong('Kurangi jumlah tim, pilih Semua, atau kembalikan susunan awal.');return;}
+ const g=100*L.reduce((a,x)=>a*x.p/100,1);id('rgab').textContent=(g>=10?nf(g):nf(g,1))+'%';
+ id('ruji').textContent=`Peluang semua ${rk.n} pilihan tepat. Dalam uji 89 pekan, parlay ${rk.n} tim seperti ini tembus di ${UJIP[rk.n]}% pekan.`;
+ U.replaceChildren(...L.map(x=>barisR(x,true)));
+}
+$('[data-kat]').forEach(b=>b.addEventListener('click',()=>{rk.kat=b.dataset.kat;rekomendasi();}));
+$('[data-jenis]').forEach(b=>b.addEventListener('click',()=>{rk.jenis=b.dataset.jenis;rekomendasi();}));
+id('rjml').addEventListener('input',e=>{rk.n=+e.target.value;rekomendasi();});
+id('rulang').addEventListener('click',()=>{rk.ganti=[];rekomendasi();});
+
+const GB={prediksi(){hero();daftar();},rekomendasi,tim,pemain,rekam};
+function liga(v){st.liga=v;rk.ganti=[];$('.liga button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.l===v)));GB[st.bag]();}
 function go(t,taut){if(!GB[t])return;st.bag=t;$('main>section').forEach(s=>{s.hidden=s.id!==t;});$('.nav button').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.tab===t)));if(taut){history.replaceState(null,'','#'+t);scrollTo(0,0);}
  $('.liga button')[0].hidden=t==='tim';if(t==='tim'&&!st.liga)liga('Liga Inggris');else GB[t]();}
 $('.liga button').forEach(b=>b.addEventListener('click',()=>{liga(b.dataset.l);b.scrollIntoView({inline:'center',block:'nearest'});}));
