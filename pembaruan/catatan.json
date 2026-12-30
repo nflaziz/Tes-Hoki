@@ -128,7 +128,7 @@
 "E0|2627|Coventry|Brentford": {
 "liga": "Liga Inggris",
 "kick": "2026-12-31T02:30",
-"pada": "2026-12-30T17:34",
+"pada": "2026-12-31T00:38",
 "tuan": "Coventry",
 "tamu": "Brentford",
 "web": [
@@ -142,15 +142,15 @@
 53
 ],
 "odds": [
-22,
+21,
 23,
-55
+56
 ],
 "gol": {
-"o25": 0.5888,
+"o25": 0.586,
 "lm": [
-1.072,
-1.982,
+1.051,
+1.991,
 -0.09
 ],
 "skor": "1-1",
@@ -158,25 +158,25 @@
 "over": 59,
 "over15": 82,
 "over35": 36,
-"btts": 58
+"btts": 57
 },
 "dasar": [
-0.19117,
-0.23328,
-0.57555
+0.18539,
+0.23205,
+0.58256
 ],
-"dasar_ou": 0.5888
+"dasar_ou": 0.586
 },
 "E0|2627|Crystal Palace|Bournemouth": {
 "liga": "Liga Inggris",
 "kick": "2026-12-31T02:30",
-"pada": "2026-12-30T17:34",
+"pada": "2026-12-31T00:38",
 "tuan": "Crystal Palace",
 "tamu": "Bournemouth",
 "web": [
 24,
-27,
-49
+28,
+48
 ],
 "model": [
 27,
@@ -185,40 +185,40 @@
 ],
 "odds": [
 26,
-26,
-48
+27,
+47
 ],
 "gol": {
-"o25": 0.5467,
+"o25": 0.5157,
 "lm": [
-1.149,
-1.719,
--0.126
+1.104,
+1.634,
+-0.131
 ],
 "skor": "1-1",
 "ps": 13,
-"over": 55,
-"over15": 79,
-"over35": 32,
-"btts": 57
+"over": 52,
+"over15": 77,
+"over35": 29,
+"btts": 55
 },
 "dasar": [
-0.2405,
-0.26669,
-0.49281
+0.24172,
+0.27663,
+0.48165
 ],
-"dasar_ou": 0.5467
+"dasar_ou": 0.5157
 },
 "E0|2627|Fulham|Arsenal": {
 "liga": "Liga Inggris",
 "kick": "2026-12-31T02:30",
-"pada": "2026-12-30T17:34",
+"pada": "2026-12-31T00:38",
 "tuan": "Fulham",
 "tamu": "Arsenal",
 "web": [
-13,
-22,
-65
+11,
+23,
+66
 ],
 "model": [
 16,
@@ -226,41 +226,41 @@
 61
 ],
 "odds": [
-16,
-22,
-62
+14,
+23,
+63
 ],
 "gol": {
-"o25": 0.5052,
+"o25": 0.4737,
 "lm": [
-0.756,
-1.939,
--0.064
+0.664,
+1.904,
+-0.107
 ],
 "skor": "0-2",
-"ps": 13,
-"over": 51,
-"over15": 76,
-"over35": 28,
-"btts": 46
+"ps": 14,
+"over": 47,
+"over15": 74,
+"over35": 26,
+"btts": 42
 },
 "dasar": [
-0.13155,
-0.22199,
-0.64646
+0.11137,
+0.23,
+0.65863
 ],
-"dasar_ou": 0.5052
+"dasar_ou": 0.4737
 },
 "E0|2627|Man United|Sunderland": {
 "liga": "Liga Inggris",
 "kick": "2026-12-31T02:30",
-"pada": "2026-12-30T17:34",
+"pada": "2026-12-31T00:38",
 "tuan": "Man United",
 "tamu": "Sunderland",
 "web": [
-61,
+64,
 22,
-17
+14
 ],
 "model": [
 56,
@@ -268,41 +268,41 @@
 21
 ],
 "odds": [
-60,
+62,
 22,
-18
+16
 ],
 "gol": {
-"o25": 0.5468,
+"o25": 0.5564,
 "lm": [
-1.952,
-0.916,
--0.044
+2.039,
+0.871,
+-0.077
 ],
 "skor": "2-0",
 "ps": 11,
-"over": 55,
-"over15": 78,
-"over35": 32,
-"btts": 52
+"over": 56,
+"over15": 79,
+"over35": 33,
+"btts": 51
 },
 "dasar": [
-0.61129,
-0.22271,
-0.166
+0.63759,
+0.21864,
+0.14377
 ],
-"dasar_ou": 0.5468
+"dasar_ou": 0.5564
 },
 "E0|2627|Newcastle|Nott'm Forest": {
 "liga": "Liga Inggris",
 "kick": "2026-12-31T02:30",
-"pada": "2026-12-30T17:34",
+"pada": "2026-12-31T00:38",
 "tuan": "Newcastle",
 "tamu": "Nott'm Forest",
 "web": [
-46,
-28,
-26
+49,
+27,
+24
 ],
 "model": [
 44,
@@ -310,35 +310,35 @@
 29
 ],
 "odds": [
-46,
-27,
-27
+49,
+26,
+25
 ],
 "gol": {
-"o25": 0.5108,
+"o25": 0.5367,
 "lm": [
-1.578,
-1.14,
--0.133
+1.689,
+1.137,
+-0.129
 ],
 "skor": "1-1",
 "ps": 13,
-"over": 51,
-"over15": 77,
-"over35": 29,
-"btts": 56
+"over": 54,
+"over15": 79,
+"over35": 31,
+"btts": 57
 },
 "dasar": [
-0.45886,
-0.2819,
-0.25924
+0.48799,
+0.2705,
+0.24151
 ],
-"dasar_ou": 0.5108
+"dasar_ou": 0.5367
 },
 "E0|2627|Aston Villa|Liverpool": {
 "liga": "Liga Inggris",
 "kick": "2026-12-31T03:15",
-"pada": "2026-12-30T17:34",
+"pada": "2026-12-31T00:38",
 "tuan": "Aston Villa",
 "tamu": "Liverpool",
 "web": [
@@ -357,36 +357,36 @@
 37
 ],
 "gol": {
-"o25": 0.7097,
+"o25": 0.6917,
 "lm": [
-1.822,
-1.849,
--0.195
+1.771,
+1.798,
+-0.183
 ],
 "skor": "1-1",
-"ps": 10,
-"over": 71,
-"over15": 90,
-"over35": 50,
-"btts": 72
+"ps": 11,
+"over": 69,
+"over15": 89,
+"over35": 48,
+"btts": 71
 },
 "dasar": [
-0.36903,
-0.25113,
-0.37984
+0.36767,
+0.25389,
+0.37844
 ],
-"dasar_ou": 0.7097
+"dasar_ou": 0.6917
 },
 "E0|2627|Ipswich|Chelsea": {
 "liga": "Liga Inggris",
 "kick": "2026-12-31T03:15",
-"pada": "2026-12-30T17:34",
+"pada": "2026-12-31T00:38",
 "tuan": "Ipswich",
 "tamu": "Chelsea",
 "web": [
-16,
+17,
 24,
-60
+59
 ],
 "model": [
 21,
@@ -399,30 +399,30 @@
 57
 ],
 "gol": {
-"o25": 0.5263,
+"o25": 0.5367,
 "lm": [
-0.893,
-1.889,
--0.085
+0.92,
+1.906,
+-0.113
 ],
 "skor": "1-1",
-"ps": 11,
-"over": 53,
-"over15": 77,
-"over35": 30,
-"btts": 51
+"ps": 12,
+"over": 54,
+"over15": 79,
+"over35": 31,
+"btts": 52
 },
 "dasar": [
-0.16377,
-0.23754,
-0.59869
+0.16472,
+0.24236,
+0.59291
 ],
-"dasar_ou": 0.5263
+"dasar_ou": 0.5367
 },
 "E0|2627|Leeds|Everton": {
 "liga": "Liga Inggris",
 "kick": "2027-01-02T03:00",
-"pada": "2026-12-30T17:34",
+"pada": "2026-12-31T00:38",
 "tuan": "Leeds",
 "tamu": "Everton",
 "web": [
@@ -436,41 +436,41 @@
 20
 ],
 "odds": [
-54,
+53,
 26,
-20
+21
 ],
 "gol": {
-"o25": 0.4592,
+"o25": 0.4632,
 "lm": [
-1.639,
-0.873,
--0.085
+1.631,
+0.896,
+-0.1
 ],
 "skor": "1-1",
 "ps": 13,
 "over": 46,
 "over15": 73,
-"over35": 24,
-"btts": 48
+"over35": 25,
+"btts": 49
 },
 "dasar": [
-0.54464,
-0.26588,
-0.18947
+0.53503,
+0.27048,
+0.19448
 ],
-"dasar_ou": 0.4592
+"dasar_ou": 0.4632
 },
 "E0|2627|Brighton|Man United": {
 "liga": "Liga Inggris",
 "kick": "2027-01-02T19:30",
-"pada": "2026-12-30T17:34",
+"pada": "2026-12-31T00:38",
 "tuan": "Brighton",
 "tamu": "Man United",
 "web": [
-57,
+58,
 23,
-20
+19
 ],
 "model": [
 58,
@@ -483,30 +483,30 @@
 21
 ],
 "gol": {
-"o25": 0.6403,
+"o25": 0.6354,
 "lm": [
-2.113,
-1.185,
--0.113
+2.112,
+1.163,
+-0.096
 ],
 "skor": "1-1",
 "ps": 10,
 "over": 64,
 "over15": 85,
-"over35": 42,
-"btts": 62
+"over35": 41,
+"btts": 61
 },
 "dasar": [
-0.57579,
-0.22755,
-0.19666
+0.5821,
+0.22399,
+0.19392
 ],
-"dasar_ou": 0.6403
+"dasar_ou": 0.6354
 },
 "E0|2627|Arsenal|Ipswich": {
 "liga": "Liga Inggris",
 "kick": "2027-01-02T22:00",
-"pada": "2026-12-30T17:34",
+"pada": "2026-12-31T00:38",
 "tuan": "Arsenal",
 "tamu": "Ipswich",
 "web": [
@@ -520,40 +520,40 @@
 4
 ],
 "odds": [
-79,
+80,
 13,
-8
+7
 ],
 "gol": {
 "o25": 0.6589,
 "lm": [
-2.752,
-0.641,
-0.01
+2.783,
+0.61,
+0.026
 ],
 "skor": "2-0",
 "ps": 13,
 "over": 66,
 "over15": 85,
 "over35": 44,
-"btts": 44
+"btts": 43
 },
 "dasar": [
-0.8143,
-0.12319,
-0.0625
+0.82514,
+0.11649,
+0.05837
 ],
 "dasar_ou": 0.6589
 },
 "E0|2627|Brentford|Crystal Palace": {
 "liga": "Liga Inggris",
 "kick": "2027-01-02T22:00",
-"pada": "2026-12-30T17:34",
+"pada": "2026-12-31T00:38",
 "tuan": "Brentford",
 "tamu": "Crystal Palace",
 "web": [
-58,
-23,
+59,
+22,
 19
 ],
 "model": [
@@ -562,35 +562,35 @@
 19
 ],
 "odds": [
-57,
-23,
+58,
+22,
 20
 ],
 "gol": {
-"o25": 0.6231,
+"o25": 0.6255,
 "lm": [
-2.09,
-1.125,
--0.109
+2.108,
+1.118,
+-0.099
 ],
 "skor": "1-1",
 "ps": 10,
-"over": 62,
+"over": 63,
 "over15": 84,
 "over35": 40,
 "btts": 60
 },
 "dasar": [
-0.58487,
-0.22776,
-0.18737
+0.59102,
+0.2241,
+0.18488
 ],
-"dasar_ou": 0.6231
+"dasar_ou": 0.6255
 },
 "E0|2627|Liverpool|Coventry": {
 "liga": "Liga Inggris",
 "kick": "2027-01-02T22:00",
-"pada": "2026-12-30T17:34",
+"pada": "2026-12-31T00:38",
 "tuan": "Liverpool",
 "tamu": "Coventry",
 "web": [
@@ -611,9 +611,9 @@
 "gol": {
 "o25": 0.7098,
 "lm": [
-2.826,
-0.847,
--0.023
+2.823,
+0.849,
+-0.025
 ],
 "skor": "2-0",
 "ps": 10,
@@ -623,22 +623,22 @@
 "btts": 54
 },
 "dasar": [
-0.7805,
-0.13651,
-0.08298
+0.77946,
+0.13716,
+0.08338
 ],
 "dasar_ou": 0.7098
 },
 "E0|2627|Nott'm Forest|Fulham": {
 "liga": "Liga Inggris",
 "kick": "2027-01-02T22:00",
-"pada": "2026-12-30T17:34",
+"pada": "2026-12-31T00:38",
 "tuan": "Nott'm Forest",
 "tamu": "Fulham",
 "web": [
 49,
-28,
-23
+29,
+22
 ],
 "model": [
 51,
@@ -647,39 +647,39 @@
 ],
 "odds": [
 49,
-27,
-24
+28,
+23
 ],
 "gol": {
-"o25": 0.4694,
+"o25": 0.4632,
 "lm": [
-1.564,
-0.988,
--0.123
+1.55,
+0.977,
+-0.125
 ],
 "skor": "1-1",
 "ps": 14,
-"over": 47,
-"over15": 74,
+"over": 46,
+"over15": 73,
 "over35": 25,
 "btts": 51
 },
 "dasar": [
-0.4923,
-0.28359,
-0.22412
+0.49131,
+0.2856,
+0.22309
 ],
-"dasar_ou": 0.4694
+"dasar_ou": 0.4632
 },
 "E0|2627|Sunderland|Hull": {
 "liga": "Liga Inggris",
 "kick": "2027-01-02T22:00",
-"pada": "2026-12-30T17:34",
+"pada": "2026-12-31T00:38",
 "tuan": "Sunderland",
 "tamu": "Hull",
 "web": [
-47,
-30,
+46,
+31,
 23
 ],
 "model": [
@@ -693,11 +693,11 @@
 24
 ],
 "gol": {
-"o25": 0.4278,
+"o25": 0.4255,
 "lm": [
-1.442,
-0.948,
--0.13
+1.431,
+0.951,
+-0.144
 ],
 "skor": "1-1",
 "ps": 14,
@@ -707,21 +707,21 @@
 "btts": 48
 },
 "dasar": [
-0.46894,
-0.29947,
-0.23159
+0.46354,
+0.30442,
+0.23204
 ],
-"dasar_ou": 0.4278
+"dasar_ou": 0.4255
 },
 "E0|2627|Bournemouth|Aston Villa": {
 "liga": "Liga Inggris",
 "kick": "2027-01-03T00:30",
-"pada": "2026-12-30T17:34",
+"pada": "2026-12-31T00:38",
 "tuan": "Bournemouth",
 "tamu": "Aston Villa",
 "web": [
-42,
-27,
+43,
+26,
 31
 ],
 "model": [
@@ -735,30 +735,30 @@
 31
 ],
 "gol": {
-"o25": 0.5915,
+"o25": 0.586,
 "lm": [
-1.659,
-1.407,
--0.119
+1.654,
+1.387,
+-0.108
 ],
 "skor": "1-1",
 "ps": 12,
 "over": 59,
 "over15": 82,
-"over35": 37,
+"over35": 36,
 "btts": 62
 },
 "dasar": [
-0.42272,
-0.26417,
-0.31311
+0.42691,
+0.26276,
+0.31034
 ],
-"dasar_ou": 0.5915
+"dasar_ou": 0.586
 },
 "E0|2627|Chelsea|Newcastle": {
 "liga": "Liga Inggris",
 "kick": "2027-01-03T21:00",
-"pada": "2026-12-30T17:34",
+"pada": "2026-12-31T00:38",
 "tuan": "Chelsea",
 "tamu": "Newcastle",
 "web": [
@@ -800,7 +800,7 @@
 "E0|2627|Man City|Tottenham": {
 "liga": "Liga Inggris",
 "kick": "2027-01-03T23:30",
-"pada": "2026-12-30T17:34",
+"pada": "2026-12-31T00:38",
 "tuan": "Man City",
 "tamu": "Tottenham",
 "web": [
@@ -819,30 +819,30 @@
 21
 ],
 "gol": {
-"o25": 0.6231,
+"o25": 0.6067,
 "lm": [
-2.057,
-1.158,
--0.083
+2.013,
+1.124,
+-0.066
 ],
 "skor": "1-1",
 "ps": 10,
-"over": 62,
-"over15": 84,
-"over35": 40,
-"btts": 61
+"over": 61,
+"over15": 83,
+"over35": 38,
+"btts": 59
 },
 "dasar": [
 0.57289,
 0.2264,
 0.20071
 ],
-"dasar_ou": 0.6231
+"dasar_ou": 0.6067
 },
 "SP1|2627|Vallecano|Ath Madrid": {
 "liga": "La Liga",
 "kick": "2027-01-02T20:00",
-"pada": "2026-12-30T17:34",
+"pada": "2026-12-31T00:38",
 "tuan": "Rayo Vallecano",
 "tamu": "Atlético Madrid",
 "web": [
@@ -863,9 +863,9 @@
 "gol": {
 "o25": 0.5505,
 "lm": [
-0.964,
-1.921,
--0.089
+0.957,
+1.928,
+-0.098
 ],
 "skor": "1-1",
 "ps": 11,
@@ -875,22 +875,22 @@
 "btts": 54
 },
 "dasar": [
-0.17519,
-0.23691,
-0.5879
+0.17177,
+0.23789,
+0.59034
 ],
 "dasar_ou": 0.5505
 },
 "SP1|2627|Levante|Valencia": {
 "liga": "La Liga",
 "kick": "2027-01-02T22:15",
-"pada": "2026-12-30T17:34",
+"pada": "2026-12-31T00:38",
 "tuan": "Levante",
 "tamu": "Valencia",
 "web": [
-36,
+35,
 30,
-34
+35
 ],
 "model": [
 38,
@@ -899,34 +899,34 @@
 ],
 "odds": [
 37,
-29,
-34
+28,
+35
 ],
 "gol": {
-"o25": 0.4898,
+"o25": 0.4891,
 "lm": [
-1.337,
-1.296,
--0.158
+1.32,
+1.31,
+-0.144
 ],
 "skor": "1-1",
 "ps": 14,
 "over": 49,
 "over15": 76,
 "over35": 27,
-"btts": 56
+"btts": 55
 },
 "dasar": [
-0.35871,
-0.30167,
-0.33962
+0.35298,
+0.29834,
+0.34868
 ],
-"dasar_ou": 0.4898
+"dasar_ou": 0.4891
 },
 "SP1|2627|Sociedad|Osasuna": {
 "liga": "La Liga",
 "kick": "2027-01-03T00:30",
-"pada": "2026-12-30T17:34",
+"pada": "2026-12-31T00:38",
 "tuan": "Real Sociedad",
 "tamu": "Osasuna",
 "web": [
@@ -941,34 +941,34 @@
 ],
 "odds": [
 58,
-22,
-20
+23,
+19
 ],
 "gol": {
-"o25": 0.5835,
+"o25": 0.586,
 "lm": [
-1.992,
-1.038,
--0.077
+2.006,
+1.035,
+-0.089
 ],
 "skor": "1-1",
 "ps": 11,
-"over": 58,
-"over15": 81,
+"over": 59,
+"over15": 82,
 "over35": 36,
 "btts": 57
 },
 "dasar": [
-0.58746,
-0.22877,
-0.18377
+0.58997,
+0.22974,
+0.18029
 ],
-"dasar_ou": 0.5835
+"dasar_ou": 0.586
 },
 "SP1|2627|Espanol|Barcelona": {
 "liga": "La Liga",
 "kick": "2027-01-03T03:00",
-"pada": "2026-12-30T17:34",
+"pada": "2026-12-31T00:38",
 "tuan": "Espanyol",
 "tamu": "Barcelona",
 "web": [
@@ -987,17 +987,17 @@
 81
 ],
 "gol": {
-"o25": 0.7498,
+"o25": 0.7453,
 "lm": [
-0.712,
-3.209,
--0.044
+0.701,
+3.189,
+-0.039
 ],
 "skor": "0-3",
 "ps": 11,
 "over": 75,
 "over15": 90,
-"over35": 55,
+"over35": 54,
 "btts": 49
 },
 "dasar": [
@@ -1005,12 +1005,12 @@
 0.10253,
 0.84919
 ],
-"dasar_ou": 0.7498
+"dasar_ou": 0.7453
 },
 "SP1|2627|Villarreal|Sevilla": {
 "liga": "La Liga",
 "kick": "2027-01-03T20:00",
-"pada": "2026-12-30T17:34",
+"pada": "2026-12-31T00:38",
 "tuan": "Villarreal",
 "tamu": "Sevilla",
 "web": [
@@ -1052,7 +1052,7 @@
 "SP1|2627|Real Madrid|Getafe": {
 "liga": "La Liga",
 "kick": "2027-01-03T22:15",
-"pada": "2026-12-30T17:34",
+"pada": "2026-12-31T00:38",
 "tuan": "Real Madrid",
 "tamu": "Getafe",
 "web": [
@@ -1094,7 +1094,7 @@
 "SP1|2627|Malaga|Elche": {
 "liga": "La Liga",
 "kick": "2027-01-04T00:30",
-"pada": "2026-12-30T17:34",
+"pada": "2026-12-31T00:38",
 "tuan": "Málaga",
 "tamu": "Elche",
 "web": [
@@ -1136,7 +1136,7 @@
 "SP1|2627|Santander|Ath Bilbao": {
 "liga": "La Liga",
 "kick": "2027-01-04T00:30",
-"pada": "2026-12-30T17:34",
+"pada": "2026-12-31T00:38",
 "tuan": "Racing Santander",
 "tamu": "Athletic Club",
 "web": [
@@ -1155,35 +1155,35 @@
 55
 ],
 "gol": {
-"o25": 0.6558,
+"o25": 0.6671,
 "lm": [
-1.22,
-2.157,
--0.111
+1.245,
+2.19,
+-0.125
 ],
 "skor": "1-1",
 "ps": 10,
-"over": 66,
-"over15": 86,
-"over35": 44,
-"btts": 63
+"over": 67,
+"over15": 87,
+"over35": 45,
+"btts": 64
 },
 "dasar": [
 0.19871,
 0.22383,
 0.57746
 ],
-"dasar_ou": 0.6558
+"dasar_ou": 0.6671
 },
 "SP1|2627|Celta|La Coruna": {
 "liga": "La Liga",
 "kick": "2027-01-04T03:00",
-"pada": "2026-12-30T17:34",
+"pada": "2026-12-31T00:38",
 "tuan": "Celta Vigo",
 "tamu": "Deportivo",
 "web": [
-49,
-28,
+48,
+29,
 23
 ],
 "model": [
@@ -1197,30 +1197,30 @@
 24
 ],
 "gol": {
-"o25": 0.4694,
+"o25": 0.4592,
 "lm": [
-1.562,
-0.99,
--0.092
+1.523,
+0.989,
+-0.112
 ],
 "skor": "1-1",
-"ps": 13,
-"over": 47,
+"ps": 14,
+"over": 46,
 "over15": 73,
-"over35": 25,
-"btts": 51
+"over35": 24,
+"btts": 50
 },
 "dasar": [
-0.49518,
-0.27616,
-0.22866
+0.48276,
+0.28525,
+0.23199
 ],
-"dasar_ou": 0.4694
+"dasar_ou": 0.4592
 },
 "SP1|2627|Betis|Alaves": {
 "liga": "La Liga",
 "kick": "2027-01-05T03:00",
-"pada": "2026-12-30T17:34",
+"pada": "2026-12-31T00:38",
 "tuan": "Real Betis",
 "tamu": "Alavés",
 "web": [
@@ -1262,7 +1262,7 @@
 "SP1|2627|Elche|Getafe": {
 "liga": "La Liga",
 "kick": "2027-01-09T03:00",
-"pada": "2026-12-30T17:34",
+"pada": "2026-12-31T00:38",
 "tuan": "Elche",
 "tamu": "Getafe",
 "web": [
@@ -1304,7 +1304,7 @@
 "SP1|2627|Ath Madrid|Santander": {
 "liga": "La Liga",
 "kick": "2027-01-09T20:00",
-"pada": "2026-12-30T17:34",
+"pada": "2026-12-31T00:38",
 "tuan": "Atlético Madrid",
 "tamu": "Racing Santander",
 "web": [
@@ -1325,28 +1325,28 @@
 "gol": {
 "o25": 0.7375,
 "lm": [
-3.016,
-0.824,
-0.034
+3.002,
+0.839,
+-0.02
 ],
 "skor": "3-0",
 "ps": 10,
 "over": 74,
-"over15": 89,
+"over15": 90,
 "over35": 53,
-"btts": 53
+"btts": 54
 },
 "dasar": [
-0.81216,
-0.11466,
-0.07318
+0.80466,
+0.12284,
+0.07251
 ],
 "dasar_ou": 0.7375
 },
 "SP1|2627|La Coruna|Vallecano": {
 "liga": "La Liga",
 "kick": "2027-01-09T22:15",
-"pada": "2026-12-30T17:34",
+"pada": "2026-12-31T00:38",
 "tuan": "Deportivo",
 "tamu": "Rayo Vallecano",
 "web": [
@@ -1388,7 +1388,7 @@
 "SP1|2627|Real Madrid|Levante": {
 "liga": "La Liga",
 "kick": "2027-01-10T03:00",
-"pada": "2026-12-30T17:34",
+"pada": "2026-12-31T00:38",
 "tuan": "Real Madrid",
 "tamu": "Levante",
 "web": [
@@ -1430,7 +1430,7 @@
 "SP1|2627|Alaves|Sociedad": {
 "liga": "La Liga",
 "kick": "2027-01-10T20:00",
-"pada": "2026-12-30T17:34",
+"pada": "2026-12-31T00:38",
 "tuan": "Alavés",
 "tamu": "Real Sociedad",
 "web": [
@@ -1472,7 +1472,7 @@
 "SP1|2627|Espanol|Betis": {
 "liga": "La Liga",
 "kick": "2027-01-10T22:15",
-"pada": "2026-12-30T17:34",
+"pada": "2026-12-31T00:38",
 "tuan": "Espanyol",
 "tamu": "Real Betis",
 "web": [
@@ -1514,7 +1514,7 @@
 "SP1|2627|Valencia|Malaga": {
 "liga": "La Liga",
 "kick": "2027-01-10T22:15",
-"pada": "2026-12-30T17:34",
+"pada": "2026-12-31T00:38",
 "tuan": "Valencia",
 "tamu": "Málaga",
 "web": [
@@ -1556,7 +1556,7 @@
 "SP1|2627|Ath Bilbao|Villarreal": {
 "liga": "La Liga",
 "kick": "2027-01-11T00:30",
-"pada": "2026-12-30T17:34",
+"pada": "2026-12-31T00:38",
 "tuan": "Athletic Club",
 "tamu": "Villarreal",
 "web": [
@@ -1598,7 +1598,7 @@
 "SP1|2627|Osasuna|Barcelona": {
 "liga": "La Liga",
 "kick": "2027-01-11T03:00",
-"pada": "2026-12-30T17:34",
+"pada": "2026-12-31T00:38",
 "tuan": "Osasuna",
 "tamu": "Barcelona",
 "web": [
@@ -1617,17 +1617,17 @@
 75
 ],
 "gol": {
-"o25": 0.7217,
+"o25": 0.7262,
 "lm": [
-0.851,
-2.892,
--0.103
+0.861,
+2.909,
+-0.109
 ],
 "skor": "0-2",
 "ps": 10,
-"over": 72,
-"over15": 89,
-"over35": 51,
+"over": 73,
+"over15": 90,
+"over35": 52,
 "btts": 55
 },
 "dasar": [
@@ -1635,12 +1635,12 @@
 0.14173,
 0.78353
 ],
-"dasar_ou": 0.7217
+"dasar_ou": 0.7262
 },
 "SP1|2627|Sevilla|Celta": {
 "liga": "La Liga",
 "kick": "2027-01-12T03:00",
-"pada": "2026-12-30T17:34",
+"pada": "2026-12-31T00:38",
 "tuan": "Sevilla",
 "tamu": "Celta Vigo",
 "web": [
@@ -1682,12 +1682,12 @@
 "I1|2627|Cagliari|Genoa": {
 "liga": "Serie A",
 "kick": "2027-01-02T18:30",
-"pada": "2026-12-30T17:34",
+"pada": "2026-12-31T00:38",
 "tuan": "Cagliari",
 "tamu": "Genoa",
 "web": [
-34,
 33,
+34,
 33
 ],
 "model": [
@@ -1701,30 +1701,30 @@
 33
 ],
 "gol": {
-"o25": 0.3817,
+"o25": 0.386,
 "lm": [
-1.112,
-1.104,
--0.162
+1.113,
+1.119,
+-0.175
 ],
 "skor": "1-1",
 "ps": 16,
-"over": 38,
-"over15": 67,
-"over35": 18,
-"btts": 47
+"over": 39,
+"over15": 68,
+"over35": 19,
+"btts": 48
 },
 "dasar": [
-0.33522,
-0.33364,
-0.33114
+0.33043,
+0.33605,
+0.33353
 ],
-"dasar_ou": 0.3817
+"dasar_ou": 0.386
 },
 "I1|2627|Fiorentina|Lazio": {
 "liga": "Serie A",
 "kick": "2027-01-02T21:00",
-"pada": "2026-12-30T17:34",
+"pada": "2026-12-31T00:38",
 "tuan": "Fiorentina",
 "tamu": "Lazio",
 "web": [
@@ -1738,35 +1738,35 @@
 45
 ],
 "odds": [
-28,
+29,
 25,
-47
+46
 ],
 "gol": {
-"o25": 0.5941,
+"o25": 0.5967,
 "lm": [
-1.276,
-1.802,
--0.116
+1.292,
+1.798,
+-0.118
 ],
 "skor": "1-1",
 "ps": 12,
-"over": 59,
-"over15": 82,
+"over": 60,
+"over15": 83,
 "over35": 37,
-"btts": 61
+"btts": 62
 },
 "dasar": [
-0.25887,
-0.25565,
-0.48548
+0.26334,
+0.25609,
+0.48057
 ],
-"dasar_ou": 0.5941
+"dasar_ou": 0.5967
 },
 "I1|2627|Torino|Venezia": {
 "liga": "Serie A",
 "kick": "2027-01-02T21:00",
-"pada": "2026-12-30T17:34",
+"pada": "2026-12-31T00:38",
 "tuan": "Torino",
 "tamu": "Venezia",
 "web": [
@@ -1785,35 +1785,35 @@
 29
 ],
 "gol": {
-"o25": 0.4753,
+"o25": 0.4736,
 "lm": [
-1.417,
-1.158,
--0.187
+1.42,
+1.148,
+-0.177
 ],
 "skor": "1-1",
 "ps": 15,
-"over": 48,
+"over": 47,
 "over15": 75,
 "over35": 26,
 "btts": 54
 },
 "dasar": [
-0.40576,
-0.30987,
-0.28437
+0.41011,
+0.30756,
+0.28234
 ],
-"dasar_ou": 0.4753
+"dasar_ou": 0.4736
 },
 "I1|2627|Roma|Frosinone": {
 "liga": "Serie A",
 "kick": "2027-01-03T00:00",
-"pada": "2026-12-30T17:34",
+"pada": "2026-12-31T00:38",
 "tuan": "AS Roma",
 "tamu": "Frosinone",
 "web": [
-66,
-18,
+67,
+17,
 16
 ],
 "model": [
@@ -1827,30 +1827,30 @@
 18
 ],
 "gol": {
-"o25": 0.794,
+"o25": 0.7979,
 "lm": [
-2.827,
-1.406,
--0.146
+2.849,
+1.414,
+-0.098
 ],
 "skor": "2-1",
 "ps": 8,
-"over": 79,
+"over": 80,
 "over15": 93,
-"over35": 61,
+"over35": 62,
 "btts": 72
 },
 "dasar": [
-0.6614,
-0.1797,
-0.1589
+0.66623,
+0.17253,
+0.16124
 ],
-"dasar_ou": 0.794
+"dasar_ou": 0.7979
 },
 "I1|2627|Monza|Milan": {
 "liga": "Serie A",
 "kick": "2027-01-03T02:45",
-"pada": "2026-12-30T17:34",
+"pada": "2026-12-31T00:38",
 "tuan": "Monza",
 "tamu": "AC Milan",
 "web": [
@@ -1892,7 +1892,7 @@
 "I1|2627|Inter|Sassuolo": {
 "liga": "Serie A",
 "kick": "2027-01-03T18:30",
-"pada": "2026-12-30T17:34",
+"pada": "2026-12-31T00:38",
 "tuan": "Inter",
 "tamu": "Sassuolo",
 "web": [
@@ -1934,7 +1934,7 @@
 "I1|2627|Como|Lecce": {
 "liga": "Serie A",
 "kick": "2027-01-03T21:00",
-"pada": "2026-12-30T17:34",
+"pada": "2026-12-31T00:38",
 "tuan": "Como",
 "tamu": "Lecce",
 "web": [
@@ -1976,7 +1976,7 @@
 "I1|2627|Udinese|Atalanta": {
 "liga": "Serie A",
 "kick": "2027-01-03T21:00",
-"pada": "2026-12-30T17:34",
+"pada": "2026-12-31T00:38",
 "tuan": "Udinese",
 "tamu": "Atalanta",
 "web": [
@@ -2018,7 +2018,7 @@
 "I1|2627|Parma|Napoli": {
 "liga": "Serie A",
 "kick": "2027-01-04T00:00",
-"pada": "2026-12-30T17:34",
+"pada": "2026-12-31T00:38",
 "tuan": "Parma",
 "tamu": "Napoli",
 "web": [
@@ -2060,7 +2060,7 @@
 "I1|2627|Bologna|Juventus": {
 "liga": "Serie A",
 "kick": "2027-01-04T02:45",
-"pada": "2026-12-30T17:34",
+"pada": "2026-12-31T00:38",
 "tuan": "Bologna",
 "tamu": "Juventus",
 "web": [
@@ -2102,7 +2102,7 @@
 "I1|2627|Genoa|Monza": {
 "liga": "Serie A",
 "kick": "2027-01-06T00:30",
-"pada": "2026-12-30T17:34",
+"pada": "2026-12-31T00:38",
 "tuan": "Genoa",
 "tamu": "Monza",
 "web": [
@@ -2144,7 +2144,7 @@
 "I1|2627|Venezia|Roma": {
 "liga": "Serie A",
 "kick": "2027-01-06T00:30",
-"pada": "2026-12-30T17:34",
+"pada": "2026-12-31T00:38",
 "tuan": "Venezia",
 "tamu": "AS Roma",
 "web": [
@@ -2186,7 +2186,7 @@
 "I1|2627|Milan|Fiorentina": {
 "liga": "Serie A",
 "kick": "2027-01-06T02:45",
-"pada": "2026-12-30T17:34",
+"pada": "2026-12-31T00:38",
 "tuan": "AC Milan",
 "tamu": "Fiorentina",
 "web": [
@@ -2228,7 +2228,7 @@
 "I1|2627|Juventus|Torino": {
 "liga": "Serie A",
 "kick": "2027-01-06T18:30",
-"pada": "2026-12-30T17:34",
+"pada": "2026-12-31T00:38",
 "tuan": "Juventus",
 "tamu": "Torino",
 "web": [
@@ -2270,7 +2270,7 @@
 "I1|2627|Frosinone|Bologna": {
 "liga": "Serie A",
 "kick": "2027-01-06T21:00",
-"pada": "2026-12-30T17:34",
+"pada": "2026-12-31T00:38",
 "tuan": "Frosinone",
 "tamu": "Bologna",
 "web": [
@@ -2312,7 +2312,7 @@
 "I1|2627|Lecce|Parma": {
 "liga": "Serie A",
 "kick": "2027-01-06T21:00",
-"pada": "2026-12-30T17:34",
+"pada": "2026-12-31T00:38",
 "tuan": "Lecce",
 "tamu": "Parma",
 "web": [
@@ -2354,7 +2354,7 @@
 "I1|2627|Atalanta|Como": {
 "liga": "Serie A",
 "kick": "2027-01-07T00:00",
-"pada": "2026-12-30T17:34",
+"pada": "2026-12-31T00:38",
 "tuan": "Atalanta",
 "tamu": "Como",
 "web": [
@@ -2396,7 +2396,7 @@
 "I1|2627|Lazio|Inter": {
 "liga": "Serie A",
 "kick": "2027-01-07T02:45",
-"pada": "2026-12-30T17:34",
+"pada": "2026-12-31T00:38",
 "tuan": "Lazio",
 "tamu": "Inter",
 "web": [
@@ -2438,7 +2438,7 @@
 "I1|2627|Sassuolo|Udinese": {
 "liga": "Serie A",
 "kick": "2027-01-08T00:30",
-"pada": "2026-12-30T17:34",
+"pada": "2026-12-31T00:38",
 "tuan": "Sassuolo",
 "tamu": "Udinese",
 "web": [
@@ -2457,11 +2457,11 @@
 31
 ],
 "gol": {
-"o25": 0.5049,
+"o25": 0.5,
 "lm": [
-1.448,
-1.246,
--0.121
+1.445,
+1.229,
+-0.124
 ],
 "skor": "1-1",
 "ps": 14,
@@ -2471,16 +2471,16 @@
 "btts": 56
 },
 "dasar": [
-0.40304,
-0.28674,
-0.31022
+0.40545,
+0.28846,
+0.30609
 ],
-"dasar_ou": 0.5049
+"dasar_ou": 0.5
 },
 "I1|2627|Napoli|Cagliari": {
 "liga": "Serie A",
 "kick": "2027-01-08T02:45",
-"pada": "2026-12-30T17:34",
+"pada": "2026-12-31T00:38",
 "tuan": "Napoli",
 "tamu": "Cagliari",
 "web": [
@@ -2522,7 +2522,7 @@
 "D1|2627|Dortmund|Mainz": {
 "liga": "Bundesliga",
 "kick": "2027-01-09T02:30",
-"pada": "2026-12-30T17:34",
+"pada": "2026-12-31T00:38",
 "tuan": "Dortmund",
 "tamu": "Mainz",
 "web": [
@@ -2564,7 +2564,7 @@
 "D1|2627|Ein Frankfurt|Schalke 04": {
 "liga": "Bundesliga",
 "kick": "2027-01-09T21:30",
-"pada": "2026-12-30T17:34",
+"pada": "2026-12-31T00:38",
 "tuan": "Frankfurt",
 "tamu": "Schalke 04",
 "web": [
@@ -2606,7 +2606,7 @@
 "D1|2627|FC Koln|Freiburg": {
 "liga": "Bundesliga",
 "kick": "2027-01-09T21:30",
-"pada": "2026-12-30T17:34",
+"pada": "2026-12-31T00:38",
 "tuan": "Köln",
 "tamu": "Freiburg",
 "web": [
@@ -2648,7 +2648,7 @@
 "D1|2627|Hoffenheim|Elversberg": {
 "liga": "Bundesliga",
 "kick": "2027-01-09T21:30",
-"pada": "2026-12-30T17:34",
+"pada": "2026-12-31T00:38",
 "tuan": "Hoffenheim",
 "tamu": "Elversberg",
 "web": [
@@ -2690,7 +2690,7 @@
 "D1|2627|Paderborn|RB Leipzig": {
 "liga": "Bundesliga",
 "kick": "2027-01-09T21:30",
-"pada": "2026-12-30T17:34",
+"pada": "2026-12-31T00:38",
 "tuan": "Paderborn",
 "tamu": "RB Leipzig",
 "web": [
@@ -2732,7 +2732,7 @@
 "D1|2627|Stuttgart|Augsburg": {
 "liga": "Bundesliga",
 "kick": "2027-01-09T21:30",
-"pada": "2026-12-30T17:34",
+"pada": "2026-12-31T00:38",
 "tuan": "Stuttgart",
 "tamu": "Augsburg",
 "web": [
@@ -2774,7 +2774,7 @@
 "D1|2627|M'gladbach|Bayern Munich": {
 "liga": "Bundesliga",
 "kick": "2027-01-10T00:30",
-"pada": "2026-12-30T17:34",
+"pada": "2026-12-31T00:38",
 "tuan": "Gladbach",
 "tamu": "Bayern Munich",
 "web": [
@@ -2816,7 +2816,7 @@
 "D1|2627|Werder Bremen|Union Berlin": {
 "liga": "Bundesliga",
 "kick": "2027-01-10T21:30",
-"pada": "2026-12-30T17:34",
+"pada": "2026-12-31T00:38",
 "tuan": "Werder Bremen",
 "tamu": "Union Berlin",
 "web": [
@@ -2858,7 +2858,7 @@
 "D1|2627|Hamburg|Leverkusen": {
 "liga": "Bundesliga",
 "kick": "2027-01-10T23:30",
-"pada": "2026-12-30T17:34",
+"pada": "2026-12-31T00:38",
 "tuan": "Hamburg",
 "tamu": "Leverkusen",
 "web": [
@@ -2900,7 +2900,7 @@
 "D1|2627|RB Leipzig|Stuttgart": {
 "liga": "Bundesliga",
 "kick": "2027-01-13T00:30",
-"pada": "2026-12-30T17:34",
+"pada": "2026-12-31T00:38",
 "tuan": "RB Leipzig",
 "tamu": "Stuttgart",
 "web": [
@@ -2942,7 +2942,7 @@
 "D1|2627|Augsburg|M'gladbach": {
 "liga": "Bundesliga",
 "kick": "2027-01-13T02:30",
-"pada": "2026-12-30T17:34",
+"pada": "2026-12-31T00:38",
 "tuan": "Augsburg",
 "tamu": "Gladbach",
 "web": [
@@ -2984,7 +2984,7 @@
 "D1|2627|FC Koln|Dortmund": {
 "liga": "Bundesliga",
 "kick": "2027-01-13T02:30",
-"pada": "2026-12-30T17:34",
+"pada": "2026-12-31T00:38",
 "tuan": "Köln",
 "tamu": "Dortmund",
 "web": [
@@ -3026,7 +3026,7 @@
 "D1|2627|Mainz|Hoffenheim": {
 "liga": "Bundesliga",
 "kick": "2027-01-13T02:30",
-"pada": "2026-12-30T17:34",
+"pada": "2026-12-31T00:38",
 "tuan": "Mainz",
 "tamu": "Hoffenheim",
 "web": [
@@ -3068,7 +3068,7 @@
 "D1|2627|Elversberg|Ein Frankfurt": {
 "liga": "Bundesliga",
 "kick": "2027-01-14T00:30",
-"pada": "2026-12-30T17:34",
+"pada": "2026-12-31T00:38",
 "tuan": "Elversberg",
 "tamu": "Frankfurt",
 "web": [
@@ -3110,7 +3110,7 @@
 "D1|2627|Bayern Munich|Leverkusen": {
 "liga": "Bundesliga",
 "kick": "2027-01-14T02:30",
-"pada": "2026-12-30T17:34",
+"pada": "2026-12-31T00:38",
 "tuan": "Bayern Munich",
 "tamu": "Leverkusen",
 "web": [
@@ -3152,7 +3152,7 @@
 "D1|2627|Freiburg|Hamburg": {
 "liga": "Bundesliga",
 "kick": "2027-01-14T02:30",
-"pada": "2026-12-30T17:34",
+"pada": "2026-12-31T00:38",
 "tuan": "Freiburg",
 "tamu": "Hamburg",
 "web": [
@@ -3194,7 +3194,7 @@
 "D1|2627|Union Berlin|Paderborn": {
 "liga": "Bundesliga",
 "kick": "2027-01-14T02:30",
-"pada": "2026-12-30T17:34",
+"pada": "2026-12-31T00:38",
 "tuan": "Union Berlin",
 "tamu": "Paderborn",
 "web": [
@@ -3236,7 +3236,7 @@
 "D1|2627|Schalke 04|Werder Bremen": {
 "liga": "Bundesliga",
 "kick": "2027-01-15T02:30",
-"pada": "2026-12-30T17:34",
+"pada": "2026-12-31T00:38",
 "tuan": "Schalke 04",
 "tamu": "Werder Bremen",
 "web": [
@@ -3278,7 +3278,7 @@
 "F1|2627|Brest|Marseille": {
 "liga": "Ligue 1",
 "kick": "2027-01-02T23:00",
-"pada": "2026-12-30T17:34",
+"pada": "2026-12-31T00:38",
 "tuan": "Brest",
 "tamu": "Marseille",
 "web": [
@@ -3297,30 +3297,30 @@
 38
 ],
 "gol": {
-"o25": 0.5665,
+"o25": 0.5689,
 "lm": [
-1.438,
-1.517,
--0.098
+1.443,
+1.522,
+-0.107
 ],
 "skor": "1-1",
-"ps": 12,
+"ps": 13,
 "over": 57,
 "over15": 81,
 "over35": 34,
 "btts": 61
 },
 "dasar": [
-0.34875,
-0.26746,
-0.38379
+0.34829,
+0.26876,
+0.38296
 ],
-"dasar_ou": 0.5665
+"dasar_ou": 0.5689
 },
 "F1|2627|Lorient|Auxerre": {
 "liga": "Ligue 1",
 "kick": "2027-01-03T03:00",
-"pada": "2026-12-30T17:34",
+"pada": "2026-12-31T00:38",
 "tuan": "Lorient",
 "tamu": "Auxerre",
 "web": [
@@ -3362,7 +3362,7 @@
 "F1|2627|Monaco|Nice": {
 "liga": "Ligue 1",
 "kick": "2027-01-03T03:00",
-"pada": "2026-12-30T17:34",
+"pada": "2026-12-31T00:38",
 "tuan": "Monaco",
 "tamu": "Nice",
 "web": [
@@ -3404,7 +3404,7 @@
 "F1|2627|Toulouse|Angers": {
 "liga": "Ligue 1",
 "kick": "2027-01-03T03:00",
-"pada": "2026-12-30T17:34",
+"pada": "2026-12-31T00:38",
 "tuan": "Toulouse",
 "tamu": "Angers",
 "web": [
@@ -3446,7 +3446,7 @@
 "F1|2627|Troyes|Rennes": {
 "liga": "Ligue 1",
 "kick": "2027-01-03T03:00",
-"pada": "2026-12-30T17:34",
+"pada": "2026-12-31T00:38",
 "tuan": "Troyes",
 "tamu": "Rennes",
 "web": [
@@ -3488,13 +3488,13 @@
 "F1|2627|Le Mans|Lyon": {
 "liga": "Ligue 1",
 "kick": "2027-01-03T21:00",
-"pada": "2026-12-30T17:34",
+"pada": "2026-12-31T00:38",
 "tuan": "Le Mans",
 "tamu": "Lyon",
 "web": [
-22,
+23,
 27,
-51
+50
 ],
 "model": [
 28,
@@ -3509,28 +3509,28 @@
 "gol": {
 "o25": 0.4899,
 "lm": [
-1.009,
-1.624,
--0.111
+1.02,
+1.613,
+-0.112
 ],
 "skor": "1-1",
 "ps": 13,
 "over": 49,
 "over15": 75,
 "over35": 27,
-"btts": 52
+"btts": 53
 },
 "dasar": [
-0.22187,
-0.27398,
-0.50416
+0.22606,
+0.27534,
+0.49859
 ],
 "dasar_ou": 0.4899
 },
 "F1|2627|Lille|Strasbourg": {
 "liga": "Ligue 1",
 "kick": "2027-01-03T23:15",
-"pada": "2026-12-30T17:34",
+"pada": "2026-12-31T00:38",
 "tuan": "Lille",
 "tamu": "Strasbourg",
 "web": [
@@ -3572,7 +3572,7 @@
 "F1|2627|Paris FC|Le Havre": {
 "liga": "Ligue 1",
 "kick": "2027-01-03T23:15",
-"pada": "2026-12-30T17:34",
+"pada": "2026-12-31T00:38",
 "tuan": "Paris FC",
 "tamu": "Le Havre",
 "web": [
@@ -3614,13 +3614,13 @@
 "F1|2627|Lens|Paris SG": {
 "liga": "Ligue 1",
 "kick": "2027-01-04T02:45",
-"pada": "2026-12-30T17:34",
+"pada": "2026-12-31T00:38",
 "tuan": "Lens",
 "tamu": "PSG",
 "web": [
 17,
-21,
-62
+20,
+63
 ],
 "model": [
 25,
@@ -3629,34 +3629,34 @@
 ],
 "odds": [
 20,
-21,
-59
+20,
+60
 ],
 "gol": {
 "o25": 0.6723,
 "lm": [
-1.167,
-2.296,
--0.087
+1.149,
+2.314,
+-0.071
 ],
 "skor": "1-2",
 "ps": 10,
 "over": 67,
 "over15": 87,
 "over35": 46,
-"btts": 63
+"btts": 62
 },
 "dasar": [
-0.17429,
-0.20624,
-0.61948
+0.1704,
+0.20142,
+0.62818
 ],
 "dasar_ou": 0.6723
 },
 "F1|2627|Marseille|Lille": {
 "liga": "Ligue 1",
 "kick": "2027-01-16T02:45",
-"pada": "2026-12-30T17:34",
+"pada": "2026-12-31T00:38",
 "tuan": "Marseille",
 "tamu": "Lille",
 "web": [
@@ -3698,7 +3698,7 @@
 "F1|2627|Angers|Paris SG": {
 "liga": "Ligue 1",
 "kick": "2027-01-16T23:15",
-"pada": "2026-12-30T17:34",
+"pada": "2026-12-31T00:38",
 "tuan": "Angers",
 "tamu": "PSG",
 "web": [
@@ -3740,7 +3740,7 @@
 "F1|2627|Auxerre|Troyes": {
 "liga": "Ligue 1",
 "kick": "2027-01-17T02:45",
-"pada": "2026-12-30T17:34",
+"pada": "2026-12-31T00:38",
 "tuan": "Auxerre",
 "tamu": "Troyes",
 "web": [
@@ -3782,7 +3782,7 @@
 "F1|2627|Nice|Le Havre": {
 "liga": "Ligue 1",
 "kick": "2027-01-17T02:45",
-"pada": "2026-12-30T17:34",
+"pada": "2026-12-31T00:38",
 "tuan": "Nice",
 "tamu": "Le Havre",
 "web": [
@@ -3824,7 +3824,7 @@
 "F1|2627|Rennes|Lens": {
 "liga": "Ligue 1",
 "kick": "2027-01-17T02:45",
-"pada": "2026-12-30T17:34",
+"pada": "2026-12-31T00:38",
 "tuan": "Rennes",
 "tamu": "Lens",
 "web": [
@@ -3866,7 +3866,7 @@
 "F1|2627|Strasbourg|Le Mans": {
 "liga": "Ligue 1",
 "kick": "2027-01-17T02:45",
-"pada": "2026-12-30T17:34",
+"pada": "2026-12-31T00:38",
 "tuan": "Strasbourg",
 "tamu": "Le Mans",
 "web": [
@@ -3908,7 +3908,7 @@
 "F1|2627|Paris FC|Toulouse": {
 "liga": "Ligue 1",
 "kick": "2027-01-17T21:00",
-"pada": "2026-12-30T17:34",
+"pada": "2026-12-31T00:38",
 "tuan": "Paris FC",
 "tamu": "Toulouse",
 "web": [
@@ -3950,7 +3950,7 @@
 "F1|2627|Monaco|Brest": {
 "liga": "Ligue 1",
 "kick": "2027-01-17T23:15",
-"pada": "2026-12-30T17:34",
+"pada": "2026-12-31T00:38",
 "tuan": "Monaco",
 "tamu": "Brest",
 "web": [
@@ -3992,7 +3992,7 @@
 "F1|2627|Lyon|Lorient": {
 "liga": "Ligue 1",
 "kick": "2027-01-18T02:45",
-"pada": "2026-12-30T17:34",
+"pada": "2026-12-31T00:38",
 "tuan": "Lyon",
 "tamu": "Lorient",
 "web": [
@@ -4034,7 +4034,7 @@
 "N1|2627|Twente|For Sittard": {
 "liga": "Eredivisie",
 "kick": "2027-01-09T02:00",
-"pada": "2026-12-30T17:34",
+"pada": "2026-12-31T00:38",
 "tuan": "Twente",
 "tamu": "Fortuna Sittard",
 "web": [
@@ -4076,7 +4076,7 @@
 "N1|2627|Sparta Rotterdam|Excelsior": {
 "liga": "Eredivisie",
 "kick": "2027-01-09T22:30",
-"pada": "2026-12-30T17:34",
+"pada": "2026-12-31T00:38",
 "tuan": "Sparta Rotterdam",
 "tamu": "Excelsior",
 "web": [
@@ -4118,7 +4118,7 @@
 "N1|2627|Zwolle|Utrecht": {
 "liga": "Eredivisie",
 "kick": "2027-01-10T00:45",
-"pada": "2026-12-30T17:34",
+"pada": "2026-12-31T00:38",
 "tuan": "PEC Zwolle",
 "tamu": "Utrecht",
 "web": [
@@ -4160,7 +4160,7 @@
 "N1|2627|Willem II|Ajax": {
 "liga": "Eredivisie",
 "kick": "2027-01-10T02:00",
-"pada": "2026-12-30T17:34",
+"pada": "2026-12-31T00:38",
 "tuan": "Willem II",
 "tamu": "Ajax",
 "web": [
@@ -4202,7 +4202,7 @@
 "N1|2627|AZ Alkmaar|Heerenveen": {
 "liga": "Eredivisie",
 "kick": "2027-01-10T03:00",
-"pada": "2026-12-30T17:34",
+"pada": "2026-12-31T00:38",
 "tuan": "AZ Alkmaar",
 "tamu": "Heerenveen",
 "web": [
@@ -4244,7 +4244,7 @@
 "N1|2627|Nijmegen|Cambuur": {
 "liga": "Eredivisie",
 "kick": "2027-01-10T18:15",
-"pada": "2026-12-30T17:34",
+"pada": "2026-12-31T00:38",
 "tuan": "NEC",
 "tamu": "Cambuur",
 "web": [
@@ -4286,7 +4286,7 @@
 "N1|2627|Den Haag|Telstar": {
 "liga": "Eredivisie",
 "kick": "2027-01-10T20:30",
-"pada": "2026-12-30T17:34",
+"pada": "2026-12-31T00:38",
 "tuan": "ADO Den Haag",
 "tamu": "Telstar",
 "web": [
@@ -4328,7 +4328,7 @@
 "N1|2627|Feyenoord|PSV Eindhoven": {
 "liga": "Eredivisie",
 "kick": "2027-01-10T20:30",
-"pada": "2026-12-30T17:34",
+"pada": "2026-12-31T00:38",
 "tuan": "Feyenoord",
 "tamu": "PSV",
 "web": [
@@ -4370,7 +4370,7 @@
 "N1|2627|Groningen|Go Ahead Eagles": {
 "liga": "Eredivisie",
 "kick": "2027-01-10T22:45",
-"pada": "2026-12-30T17:34",
+"pada": "2026-12-31T00:38",
 "tuan": "Groningen",
 "tamu": "Go Ahead Eagles",
 "web": [
@@ -4412,7 +4412,7 @@
 "N1|2627|Telstar|Nijmegen": {
 "liga": "Eredivisie",
 "kick": "2027-01-16T22:30",
-"pada": "2026-12-30T17:34",
+"pada": "2026-12-31T00:38",
 "tuan": "Telstar",
 "tamu": "NEC",
 "web": [
@@ -4433,7 +4433,7 @@
 "N1|2627|Excelsior|Feyenoord": {
 "liga": "Eredivisie",
 "kick": "2027-01-17T00:45",
-"pada": "2026-12-30T17:34",
+"pada": "2026-12-31T00:38",
 "tuan": "Excelsior",
 "tamu": "Feyenoord",
 "web": [
@@ -4454,7 +4454,7 @@
 "N1|2627|Den Haag|Zwolle": {
 "liga": "Eredivisie",
 "kick": "2027-01-17T02:00",
-"pada": "2026-12-30T17:34",
+"pada": "2026-12-31T00:38",
 "tuan": "ADO Den Haag",
 "tamu": "PEC Zwolle",
 "web": [
@@ -4475,7 +4475,7 @@
 "N1|2627|Heerenveen|Sparta Rotterdam": {
 "liga": "Eredivisie",
 "kick": "2027-01-17T02:00",
-"pada": "2026-12-30T17:34",
+"pada": "2026-12-31T00:38",
 "tuan": "Heerenveen",
 "tamu": "Sparta Rotterdam",
 "web": [
@@ -4496,7 +4496,7 @@
 "N1|2627|For Sittard|PSV Eindhoven": {
 "liga": "Eredivisie",
 "kick": "2027-01-17T03:00",
-"pada": "2026-12-30T17:34",
+"pada": "2026-12-31T00:38",
 "tuan": "Fortuna Sittard",
 "tamu": "PSV",
 "web": [
@@ -4517,7 +4517,7 @@
 "N1|2627|Utrecht|Twente": {
 "liga": "Eredivisie",
 "kick": "2027-01-17T18:15",
-"pada": "2026-12-30T17:34",
+"pada": "2026-12-31T00:38",
 "tuan": "Utrecht",
 "tamu": "Twente",
 "web": [
@@ -4538,7 +4538,7 @@
 "N1|2627|Ajax|Groningen": {
 "liga": "Eredivisie",
 "kick": "2027-01-17T20:30",
-"pada": "2026-12-30T17:34",
+"pada": "2026-12-31T00:38",
 "tuan": "Ajax",
 "tamu": "Groningen",
 "web": [
@@ -4559,7 +4559,7 @@
 "N1|2627|Go Ahead Eagles|AZ Alkmaar": {
 "liga": "Eredivisie",
 "kick": "2027-01-17T20:30",
-"pada": "2026-12-30T17:34",
+"pada": "2026-12-31T00:38",
 "tuan": "Go Ahead Eagles",
 "tamu": "AZ Alkmaar",
 "web": [
@@ -4580,7 +4580,7 @@
 "N1|2627|Cambuur|Willem II": {
 "liga": "Eredivisie",
 "kick": "2027-01-17T22:45",
-"pada": "2026-12-30T17:34",
+"pada": "2026-12-31T00:38",
 "tuan": "Cambuur",
 "tamu": "Willem II",
 "web": [
@@ -4685,7 +4685,7 @@
 "P1|2627|Estoril|Alverca": {
 "liga": "Primeira Liga",
 "kick": "2026-12-31T03:15",
-"pada": "2026-12-30T17:34",
+"pada": "2026-12-31T00:38",
 "tuan": "Estoril",
 "tamu": "Alverca",
 "web": [
@@ -4727,28 +4727,49 @@
 "P1|2627|Sp Lisbon|Santa Clara": {
 "liga": "Primeira Liga",
 "kick": "2027-01-03T03:30",
-"pada": "2026-12-30T17:34",
+"pada": "2026-12-31T00:38",
 "tuan": "Sporting CP",
 "tamu": "Santa Clara",
 "web": [
-68,
-22,
-10
+71,
+18,
+11
 ],
 "model": [
 68,
 22,
 10
 ],
-"odds": null,
-"gol": null,
-"dasar": null,
-"dasar_ou": null
+"odds": [
+69,
+19,
+12
+],
+"gol": {
+"o25": 0.5666,
+"lm": [
+2.216,
+0.739,
+-0.035
+],
+"skor": "2-0",
+"ps": 13,
+"over": 57,
+"over15": 80,
+"over35": 34,
+"btts": 47
+},
+"dasar": [
+0.708,
+0.18518,
+0.10683
+],
+"dasar_ou": 0.5666
 },
 "P1|2627|Moreirense|Academico Viseu": {
 "liga": "Primeira Liga",
 "kick": "2027-01-03T22:30",
-"pada": "2026-12-30T17:34",
+"pada": "2026-12-31T00:38",
 "tuan": "Moreirense",
 "tamu": "Académico Viseu",
 "web": [
@@ -4790,7 +4811,7 @@
 "P1|2627|Guimaraes|Rio Ave": {
 "liga": "Primeira Liga",
 "kick": "2027-01-04T03:30",
-"pada": "2026-12-30T17:34",
+"pada": "2026-12-31T00:38",
 "tuan": "Vitória Guimarães",
 "tamu": "Rio Ave",
 "web": [
@@ -4832,7 +4853,7 @@
 "P1|2627|Estoril|Maritimo": {
 "liga": "Primeira Liga",
 "kick": "2027-01-05T03:15",
-"pada": "2026-12-30T17:34",
+"pada": "2026-12-31T00:38",
 "tuan": "Estoril",
 "tamu": "Marítimo",
 "web": [
@@ -4853,7 +4874,7 @@
 "P1|2627|Nacional|Gil Vicente": {
 "liga": "Primeira Liga",
 "kick": "2027-01-10T22:30",
-"pada": "2026-12-30T17:34",
+"pada": "2026-12-31T00:38",
 "tuan": "Nacional",
 "tamu": "Gil Vicente",
 "web": [
@@ -4874,7 +4895,7 @@
 "P1|2627|Academico Viseu|Casa Pia": {
 "liga": "Primeira Liga",
 "kick": "2027-01-11T01:00",
-"pada": "2026-12-30T17:34",
+"pada": "2026-12-31T00:38",
 "tuan": "Académico Viseu",
 "tamu": "Casa Pia",
 "web": [
@@ -4895,7 +4916,7 @@
 "P1|2627|Arouca|Benfica": {
 "liga": "Primeira Liga",
 "kick": "2027-01-11T01:00",
-"pada": "2026-12-30T17:34",
+"pada": "2026-12-31T00:38",
 "tuan": "Arouca",
 "tamu": "Benfica",
 "web": [
@@ -4916,7 +4937,7 @@
 "P1|2627|Rio Ave|Moreirense": {
 "liga": "Primeira Liga",
 "kick": "2027-01-11T01:00",
-"pada": "2026-12-30T17:34",
+"pada": "2026-12-31T00:38",
 "tuan": "Rio Ave",
 "tamu": "Moreirense",
 "web": [
@@ -4937,7 +4958,7 @@
 "P1|2627|Sp Braga|Porto": {
 "liga": "Primeira Liga",
 "kick": "2027-01-11T03:30",
-"pada": "2026-12-30T17:34",
+"pada": "2026-12-31T00:38",
 "tuan": "Braga",
 "tamu": "Porto",
 "web": [
@@ -4958,7 +4979,7 @@
 "P1|2627|Famalicao|Guimaraes": {
 "liga": "Primeira Liga",
 "kick": "2027-01-12T01:45",
-"pada": "2026-12-30T17:34",
+"pada": "2026-12-31T00:38",
 "tuan": "Famalicão",
 "tamu": "Vitória Guimarães",
 "web": [
@@ -4979,7 +5000,7 @@
 "E0|2627|Leeds|Man City": {
 "liga": "Liga Inggris",
 "kick": "2027-01-07T03:15",
-"pada": "2026-12-30T17:34",
+"pada": "2026-12-31T00:38",
 "tuan": "Leeds",
 "tamu": "Man City",
 "web": [
@@ -5000,7 +5021,7 @@
 "P1|2627|Nacional|Santa Clara": {
 "liga": "Primeira Liga",
 "kick": "2027-01-16T22:30",
-"pada": "2026-12-30T17:34",
+"pada": "2026-12-31T00:38",
 "tuan": "Nacional",
 "tamu": "Santa Clara",
 "web": [
