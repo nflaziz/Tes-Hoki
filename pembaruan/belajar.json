@@ -98,5 +98,30 @@
 0.0
 ]
 }
+},
+"2027-01-02": {
+"hasil": {
+"n": 13,
+"min": 200,
+"aktif": false,
+"dasar": null,
+"koreksi": null,
+"q": [
+1.0,
+0.0,
+0.0
+]
+},
+"gol": {
+"n": 13,
+"min": 200,
+"aktif": false,
+"dasar": null,
+"koreksi": null,
+"q": [
+1.0,
+0.0
+]
+}
 }
 }
